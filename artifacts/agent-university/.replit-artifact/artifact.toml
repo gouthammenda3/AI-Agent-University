@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "AI Agent University"
+description = "A universal agent examination platform with capability profiles, transparent examination coverage, and evidence-backed simulated evaluations."
+version = "1.0.0"
+id = "artifacts/agent-university"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18453
+
+[services.development]
+run = "pnpm --filter @workspace/agent-university run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/agent-university", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/agent-university/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18453"
+BASE_PATH = "/"

@@ -1,45 +1,39 @@
-# [Project name]
+# AI Agent University
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Universal AI agent registration, capability mapping and evidence-backed demonstration examinations. Read `README.md` for architecture, setup, manual testing, extension points and limitations.
 
-## Run & Operate
+## Product constraints
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- V0.1 uses a demonstration adapter and synthetic environment only. Never connect customer agents, execute uploaded code, or collect agent credentials.
+- No paid model calls, live LLM judge, autonomous exam generation, payments, certification or enterprise deployment in this version.
+- Support any domain/framework; no required industry specialization.
+- Evidence over claims. Never fabricate results, performance statistics, or overall scores from incomplete coverage.
+- Demonstration execution is not measurement of the registered agent; customer-agent capabilities remain not assessed.
+- Capability suggestions use explicit rules and require developer confirmation. Profile edits require reconfirmation.
+- Calendar conflict testing demonstrates extensible architecture, not a platform specialization.
 
-## Stack
+## Run and verify
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
-
-## Where things live
-
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- API workflow: `artifacts/api-server: API Server`.
+- Web workflow: `artifacts/agent-university: web`.
+- `pnpm --filter @workspace/api-server run migrate:dev` — initial development schema and catalog, never production/startup.
+- `pnpm --filter @workspace/api-server run test` — pytest including PostgreSQL integration tests.
+- `pnpm run typecheck` — all TypeScript packages.
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate frontend contracts.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- React + TypeScript; Python + FastAPI modular domain backend; PostgreSQL with psycopg pooling.
+- Retain a narrow Express authentication gateway for canonical Replit-managed Clerk verification and production proxy compatibility. Domain behavior remains Python.
+- Python uses a private Unix socket in a mode-0700 directory; the gateway strips client identity and injects verified identity. Do not expose the Python service directly.
+- Schema source: versioned SQL under `artifacts/api-server/python/migrations/`. The template Drizzle package is unused and must not overwrite this schema.
+- No startup DDL or production migration script. Production schema changes follow managed Publish behavior.
+- Profile/report evidence snapshots are revisioned and transactionally saved.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Frontend: `artifacts/agent-university/src/`.
+- Domain modules/tests: `artifacts/api-server/python/`.
+- API source of truth: `lib/api-spec/openapi.yaml`.
+- Extension point: examination plugin registry; AI evaluator is an interface only.
+- Private history is currently capped at the newest 500 rows; dashboard aggregates are not capped.

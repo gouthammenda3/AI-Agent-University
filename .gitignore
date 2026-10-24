@@ -53,3 +53,12 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pythonlibs/
+.venv/
+.env
+.env.*
+!.env.example
+/generated-artifacts/

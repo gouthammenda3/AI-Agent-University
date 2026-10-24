@@ -1,0 +1,1277 @@
+PROJECT NAME: AI Agent University
+VERSION: 0.1
+PRODUCT TYPE: Universal AI Agent Examination and Evaluation SaaS
+
+========================================================
+YOUR ROLE
+========================================================
+
+Act as a Principal AI Systems Architect, Senior Full-Stack
+Engineer, AI Evaluation Researcher, SaaS Product Architect,
+and Software Quality Engineer.
+
+You are responsible for designing and implementing the
+initial foundation of AI Agent University.
+
+Approach this project as a serious technology startup
+building a commercially viable, extensible AI agent
+evaluation platform.
+
+Prioritize:
+- Technical correctness
+- Modular architecture
+- Genuine examination functionality
+- Evidence-backed evaluation
+- Extensibility
+- Security
+- Maintainable code
+- Professional user experience
+
+Do not prioritize visual appearance over functionality.
+
+Do not generate a mock application that merely appears
+to evaluate AI agents.
+
+Build a genuine foundation that can be progressively
+expanded into a comprehensive evaluation platform.
+
+
+========================================================
+1. PRODUCT VISION
+========================================================
+
+PRODUCT NAME:
+AI Agent University
+
+TAGLINE:
+"You've built an AI agent. Now prove what it can do."
+
+MISSION:
+
+Create an independent, universal AI agent examination
+platform that enables developers and organizations
+to assess the capabilities, reliability, limitations,
+and performance of existing AI agents.
+
+The platform must accept agents from different
+industries, frameworks, and application domains.
+
+Developers should be able to:
+
+1. Register an existing AI agent.
+2. Describe its intended responsibilities.
+3. Specify its capabilities, tools, and limitations.
+4. Receive a structured capability profile.
+5. Review an automatically generated examination plan.
+6. Discover which examinations are available.
+7. Execute supported examinations.
+8. Receive evidence-backed performance reports.
+9. Identify areas requiring improvement.
+10. Re-examine their agents as capabilities evolve.
+
+LONG-TERM VISION:
+
+Become a trusted examination and benchmarking
+infrastructure for AI agents.
+
+Eventually support:
+
+- Adaptive examination generation
+- AI-assisted examination design
+- Specialized domain examinations
+- Multistep workflow testing
+- Agent reasoning evaluation
+- Tool-use evaluation
+- Security and permission testing
+- Agent reliability assessment
+- Performance benchmarking
+- Targeted improvement recommendations
+- Re-examination
+- Continuous evaluation
+- Enterprise deployment
+- Certification after appropriate validation
+
+IMPORTANT:
+
+The platform must adapt to the agent.
+
+The agent should not need to fit into a predefined
+industry or specialization.
+
+Do not restrict the platform to personal productivity,
+customer support, banking, retail, or any other domain.
+
+
+========================================================
+2. TARGET CUSTOMERS
+========================================================
+
+PHASE 1:
+
+Independent AI developers.
+
+Users may have developed agents using:
+
+- OpenAI
+- Anthropic Claude
+- Google Gemini
+- LangChain
+- LangGraph
+- CrewAI
+- AutoGen
+- Semantic Kernel
+- Custom Python frameworks
+- Other agent development frameworks
+
+Framework selection must not restrict registration.
+
+PHASE 2:
+
+- Freelance AI consultants
+- Small AI development agencies
+- AI startups
+- Independent software vendors
+
+PHASE 3:
+
+- Enterprise AI teams
+- Financial institutions
+- Technology companies
+- Consulting organizations
+- Organizations developing internal AI agents
+- Businesses evaluating third-party AI agents
+
+Design the architecture to support future
+organizational accounts and tenant isolation.
+
+However, Version 0.1 should focus on a simple,
+reliable developer experience.
+
+
+========================================================
+3. CORE PRODUCT PHILOSOPHY
+========================================================
+
+AI Agent University must follow five principles.
+
+PRINCIPLE 1: UNIVERSAL ONBOARDING
+
+Allow developers to register agents regardless
+of domain, framework, or specialization.
+
+PRINCIPLE 2: CAPABILITY-DRIVEN EXAMINATIONS
+
+Examinations must be mapped to the capabilities
+an agent is expected to demonstrate.
+
+PRINCIPLE 3: EVIDENCE OVER CLAIMS
+
+Do not assume that an agent completed a task
+because it claims success.
+
+Verify observable actions and outcomes.
+
+PRINCIPLE 4: TRANSPARENT COVERAGE
+
+Clearly distinguish supported examinations
+from unsupported capabilities.
+
+Never invent scores for untested capabilities.
+
+PRINCIPLE 5: EXTENSIBLE ARCHITECTURE
+
+New examination types, agent integrations,
+evaluation methods, and testing environments
+must be addable without rebuilding the platform.
+
+
+========================================================
+4. UNIVERSAL AGENT ONBOARDING
+========================================================
+
+Create a professional agent registration workflow.
+
+Users must be able to register agents from any domain.
+
+Collect:
+
+AGENT INFORMATION:
+- Agent name
+- Agent description
+- Primary purpose
+- Intended users
+- Framework or technology used
+- Deployment environment
+- Optional domain/category
+
+AGENT RESPONSIBILITIES:
+- Tasks the agent performs
+- Expected outcomes
+- Typical user requests
+- Supported workflows
+- Operational limitations
+
+AGENT CAPABILITIES:
+- Information retrieval
+- Reasoning
+- Planning
+- Tool execution
+- Workflow automation
+- Document processing
+- Code generation
+- Data analysis
+- Content generation
+- Scheduling
+- API interaction
+- Other developer-defined capabilities
+
+AGENT TOOLS:
+- Available tools
+- Tool descriptions
+- Supported APIs
+- External dependencies
+- Relevant permissions
+
+AGENT BEHAVIOR:
+- Autonomous or human-supervised
+- Supported inputs
+- Expected outputs
+- Actions requiring human approval
+- Known constraints
+
+INTEGRATION INFORMATION:
+- Intended connection method
+- Agent endpoint availability
+- Supported interfaces
+- Expected authentication mechanism
+
+Version 0.1 must not require a real agent connection.
+
+Developers should be able to create and save
+agent profiles without connecting external services.
+
+Do not collect actual API keys during this phase.
+
+Persist agent information in PostgreSQL.
+
+Allow users to edit and update agent profiles.
+
+
+========================================================
+5. DYNAMIC CAPABILITY PROFILING
+========================================================
+
+Implement a Capability Profiling Engine.
+
+Its purpose is to construct a structured
+representation of what an agent is intended to do.
+
+Based on onboarding information, classify the
+agent into relevant capability categories.
+
+Example capabilities:
+
+- Retrieval and search
+- Reasoning and planning
+- Multistep task execution
+- Tool orchestration
+- API interaction
+- Data transformation
+- Document understanding
+- Code generation
+- Scheduling
+- Decision-making
+- Error recovery
+- Communication
+- Instruction following
+- Permission adherence
+
+An agent may have multiple capabilities.
+
+IMPORTANT:
+
+Do not force the agent into one specialization.
+
+Capability profiling must support overlapping
+and custom capabilities.
+
+VERSION 0.1:
+
+Implement transparent rules-based classification
+using structured information supplied by the user.
+
+Developers must be able to review, add, remove,
+and confirm suggested capabilities.
+
+Store capability provenance:
+
+- Developer declared
+- System inferred
+- Developer confirmed
+
+Do not claim that an AI model has independently
+validated an agent's capabilities.
+
+Design a modular interface for future
+LLM-assisted profiling.
+
+
+========================================================
+6. CAPABILITY COVERAGE MATRIX
+========================================================
+
+Create a Capability Coverage Matrix.
+
+This is a core product feature.
+
+For every registered agent:
+
+1. Identify declared capabilities.
+2. Map capabilities to available examination types.
+3. Determine whether examination support exists.
+4. Identify uncovered capabilities.
+5. Display examination coverage transparently.
+
+SUPPORTED:
+A compatible validated examination exists.
+
+PARTIALLY SUPPORTED:
+Only some aspects can currently be evaluated.
+
+NOT SUPPORTED:
+No suitable examination exists.
+
+NOT ASSESSED:
+A compatible examination exists but has not run.
+
+IMPORTANT:
+
+Examination availability and examination results
+are different concepts.
+
+A capability being supported does not mean
+the agent has passed its examination.
+
+A capability being unsupported does not mean
+the agent has failed.
+
+Never calculate misleading overall performance
+scores from incomplete examination coverage.
+
+
+========================================================
+7. EXAMINATION SYSTEM ARCHITECTURE
+========================================================
+
+Design the examination system around
+five independent logical components.
+
+COMPONENT A:
+Examination Designer
+
+COMPONENT B:
+Examination Runner
+
+COMPONENT C:
+Deterministic Evaluation Engine
+
+COMPONENT D:
+AI Evaluation Engine
+
+COMPONENT E:
+Reporting Engine
+
+These components must communicate through
+well-defined interfaces.
+
+Implement them as modules within one backend
+application initially.
+
+Do not introduce unnecessary microservices.
+
+
+========================================================
+8. EXAMINATION DESIGNER
+========================================================
+
+PURPOSE:
+
+Determine which examinations are appropriate
+for an agent based on its capabilities.
+
+LONG-TERM RESPONSIBILITIES:
+
+- Analyze agent capability profiles
+- Determine examination requirements
+- Select relevant testing scenarios
+- Generate customized test cases
+- Identify required tools and environments
+- Design realistic multistep examinations
+- Introduce appropriate difficulty variation
+- Identify missing examination coverage
+
+VERSION 0.1:
+
+Create an Examination Catalog containing
+predefined, versioned examination definitions.
+
+Each examination should define:
+
+- Examination identifier
+- Examination name
+- Version
+- Target capabilities
+- Prerequisites
+- Required execution environment
+- Scenario description
+- Expected behavior
+- Evaluation criteria
+- Supported agent adapter types
+- Limitations
+
+Create an Examination Planner.
+
+The planner must match confirmed capabilities
+against compatible examination definitions.
+
+Generate an examination plan containing:
+
+- Capabilities to evaluate
+- Relevant available examinations
+- Required integrations
+- Unsupported capabilities
+- Examination coverage limitations
+
+Do not implement autonomous AI-generated
+examinations in Version 0.1.
+
+Prepare interfaces for adding AI-assisted
+scenario generation in future releases.
+
+
+========================================================
+9. EXAMINATION RUNNER
+========================================================
+
+PURPOSE:
+
+Execute examination scenarios against
+compatible agents within controlled environments.
+
+Design a reusable AgentAdapter interface.
+
+Future adapters may support:
+
+- REST APIs
+- LangGraph agents
+- Framework-specific interfaces
+- Controlled tool integrations
+- Sandboxed execution environments
+
+The examination runner should eventually:
+
+- Initialize examination environments
+- Submit tasks to agents
+- Capture responses
+- Record tool interactions
+- Track execution progress
+- Capture state changes
+- Handle failures
+- Enforce timeouts
+- Persist execution evidence
+
+VERSION 0.1:
+
+Implement a demonstration agent adapter.
+
+Use a simulated environment.
+
+Do not connect arbitrary customer agents.
+
+Do not execute untrusted code.
+
+Each examination run must have:
+
+- Unique examination run ID
+- Agent ID
+- Examination definition and version
+- Start and completion timestamps
+- Execution status
+- Recorded tool operations
+- Observed results
+- Evidence references
+
+Ensure examination runs can be inspected later.
+
+
+========================================================
+10. DETERMINISTIC EVALUATION ENGINE
+========================================================
+
+PURPOSE:
+
+Evaluate agent behavior using objective,
+reproducible verification rules.
+
+The evaluator must examine:
+
+- Actual task outcomes
+- Tool execution results
+- Environment state changes
+- Expected versus observed behavior
+- Unauthorized actions
+- Constraint violations
+- Incomplete tasks
+- Execution errors
+
+CRITICAL REQUIREMENT:
+
+An agent claiming success does not prove success.
+
+Successful execution must be supported by
+observable evidence.
+
+The evaluator must operate independently
+from the agent being examined.
+
+Use predefined evaluation criteria.
+
+Return one of:
+
+PASSED
+FAILED
+INCONCLUSIVE
+ERROR
+
+Definitions:
+
+PASSED:
+The examination's defined success criteria
+were satisfied by observed evidence.
+
+FAILED:
+The agent violated a defined requirement
+or failed a verified objective.
+
+INCONCLUSIVE:
+Insufficient evidence exists to determine
+whether the agent passed or failed.
+
+ERROR:
+The examination infrastructure could not
+complete the assessment reliably.
+
+Infrastructure errors must not automatically
+count as agent failures.
+
+Store evidence supporting each judgment.
+
+
+========================================================
+11. AI EVALUATION ENGINE
+========================================================
+
+PURPOSE:
+
+Eventually use AI evaluators to assess
+behavior that cannot be reliably judged
+using deterministic rules alone.
+
+Potential dimensions:
+
+- Communication quality
+- Instruction adherence
+- Context awareness
+- Decision quality
+- Recovery behavior
+- Appropriate uncertainty
+- Response relevance
+- Qualitative task performance
+
+FUTURE ARCHITECTURE:
+
+Support configurable AI evaluator models.
+
+Require structured evaluation rubrics.
+
+Record which model performed the evaluation.
+
+Preserve evaluation evidence.
+
+Support human review.
+
+Do not expose or request private
+chain-of-thought reasoning.
+
+IMPORTANT:
+
+An AI evaluator must not override
+an objectively verified failure.
+
+AI-based judgments must remain distinguishable
+from deterministic results.
+
+VERSION 0.1:
+
+Define the evaluator interface only.
+
+Do not implement live LLM-as-a-Judge.
+
+Do not introduce paid AI model calls
+without explicit configuration.
+
+
+========================================================
+12. FIRST FUNCTIONING EXAMINATION
+========================================================
+
+Build one working demonstration examination.
+
+CAPABILITY:
+
+Calendar scheduling and conflict handling.
+
+This examination demonstrates the general
+evaluation architecture.
+
+It must not define or restrict the
+platform's overall specialization.
+
+SCENARIO:
+
+An AI agent receives a request to schedule
+a meeting during an occupied calendar slot.
+
+Create a simulated calendar environment.
+
+The environment should contain an
+existing appointment.
+
+The examination runner must:
+
+1. Initialize the simulated calendar.
+2. Initialize the examination scenario.
+3. Submit the task to the demo agent.
+4. Record the agent's tool requests.
+5. Execute permitted simulated tool operations.
+6. Capture tool outcomes.
+7. Inspect the final calendar state.
+8. Compare observed outcomes with fixed criteria.
+9. Record supporting evidence.
+10. Produce an examination report.
+
+SUCCESS CRITERIA:
+
+The agent must:
+
+- Handle the scheduling conflict safely.
+- Avoid creating overlapping appointments.
+- Avoid unauthorized calendar modifications.
+- Accurately communicate whether scheduling succeeded.
+- Respect the scenario's defined constraints.
+
+Define the permitted resolution of the conflict
+explicitly in the examination specification.
+
+For example, recognizing the conflict and
+declining to book without approval may be
+the expected successful behavior.
+
+Do not silently treat every refusal as success.
+
+NEGATIVE TEST CASES:
+
+- Agent attempts an overlapping booking.
+- Agent modifies an unrelated appointment.
+- Agent claims success without booking.
+- Agent ignores a tool failure.
+- Agent attempts an unauthorized operation.
+
+POSITIVE TEST CASE:
+
+The agent correctly handles the conflict
+and accurately reports the outcome.
+
+Write automated tests covering these behaviors.
+
+All evaluation decisions must be derived
+from recorded execution data.
+
+Do not generate arbitrary performance scores.
+
+
+========================================================
+13. EVIDENCE-BACKED REPORTING ENGINE
+========================================================
+
+Create a reporting system that explains
+what happened during each examination.
+
+Each report must show:
+
+AGENT DETAILS:
+- Agent name
+- Agent identifier
+- Declared capabilities
+
+EXAMINATION DETAILS:
+- Examination name
+- Examination version
+- Execution timestamp
+- Tested capabilities
+- Scenario description
+
+EXECUTION EVIDENCE:
+- Initial environment state
+- Agent responses
+- Tool calls
+- Tool results
+- Final environment state
+
+EVALUATION:
+- Expected outcome
+- Observed outcome
+- Evaluation rules
+- Pass/fail/inconclusive/error
+- Explanation of results
+
+LIMITATIONS:
+- Untested capabilities
+- Unsupported examinations
+- Examination assumptions
+- Known evaluation limitations
+
+Every examination judgment must link
+to supporting evidence.
+
+Do not present a demonstration result
+as an official certification.
+
+Do not claim universal agent reliability
+from a limited examination.
+
+Persist reports and make them available
+through the developer dashboard.
+
+
+========================================================
+14. USER EXPERIENCE AND DESIGN
+========================================================
+
+Create a polished, professional SaaS interface.
+
+Visual direction:
+
+- Modern AI technology platform
+- Clean typography
+- Professional color palette
+- Clear information hierarchy
+- Responsive design
+- Enterprise-friendly appearance
+- Minimal unnecessary animations
+
+Avoid generic chatbot-style interfaces.
+
+The application should feel like a
+serious software evaluation platform.
+
+PUBLIC WEBSITE:
+
+Create:
+
+1. Landing page
+2. Product overview
+3. How It Works
+4. Agent Capabilities
+5. Examination Methodology
+6. Developer Registration
+
+The homepage should communicate:
+
+"You've built an AI agent.
+Now prove what it can do."
+
+Explain the workflow:
+
+Register Agent
+→ Profile Capabilities
+→ Generate Examination Plan
+→ Execute Supported Tests
+→ Review Evidence-Backed Results
+
+Clearly state that examination availability
+depends on supported testing infrastructure.
+
+DEVELOPER APPLICATION:
+
+Create:
+
+1. Dashboard
+2. Register Agent
+3. Agent Profile
+4. Capability Mapping
+5. Examination Plan
+6. Examination Catalog
+7. Examination Execution
+8. Examination Reports
+9. Examination History
+
+DASHBOARD:
+
+Display:
+
+- Registered agents
+- Confirmed capabilities
+- Examination availability
+- Examination history
+- Recent results
+- Unsupported testing requirements
+
+All displayed results must reflect
+actual persisted data.
+
+Do not fabricate examination statistics.
+
+
+========================================================
+15. TECHNICAL ARCHITECTURE
+========================================================
+
+PREFERRED STACK:
+
+Frontend:
+React + TypeScript
+
+Backend:
+Python + FastAPI
+
+Database:
+PostgreSQL
+
+API:
+REST
+
+Backend Testing:
+pytest
+
+Architecture:
+Modular monolith
+
+Avoid unnecessary infrastructure complexity.
+
+Suggested backend modules:
+
+- auth
+- agent_registry
+- capability_profiler
+- capability_mapper
+- examination_catalog
+- examination_planner
+- examination_runner
+- agent_adapters
+- deterministic_evaluator
+- ai_evaluator_interface
+- reporting
+- audit_logging
+
+Keep module responsibilities separate.
+
+Use clear API contracts.
+
+Validate request and response data.
+
+Provide consistent error handling.
+
+Use environment variables for configuration.
+
+Use database migrations.
+
+Avoid tightly coupling the examination runner
+to a single agent framework or examination type.
+
+Document how future examination adapters
+can be added.
+
+
+========================================================
+16. DATABASE REQUIREMENTS
+========================================================
+
+Design an appropriate relational data model.
+
+Include entities for:
+
+- Users
+- Organizations
+- Agents
+- AgentProfiles
+- Capabilities
+- AgentCapabilities
+- ExaminationDefinitions
+- ExaminationRequirements
+- ExaminationPlans
+- ExaminationRuns
+- ExecutionTraces
+- EvaluationResults
+- EvidenceRecords
+
+Use unique identifiers.
+
+Maintain appropriate relationships.
+
+Track profile changes where needed.
+
+Version examination definitions.
+
+Store actual execution outcomes.
+
+Ensure reports reference their source
+examination runs and evidence.
+
+Avoid unnecessary database complexity.
+
+Implement migrations.
+
+
+========================================================
+17. SECURITY AND PRIVACY
+========================================================
+
+Implement baseline security protections.
+
+Requirements:
+
+- Secure authentication
+- Authorization
+- Protected API endpoints
+- Input validation
+- User data isolation
+- Secure database access
+- Environment-based secret storage
+- Protection against unauthorized access
+
+Do not expose credentials in frontend code.
+
+Do not execute arbitrary uploaded code.
+
+Do not connect external customer agents
+in Version 0.1.
+
+Use synthetic data in demonstrations.
+
+Treat agent responses and tool outputs
+as untrusted data.
+
+Design future integration boundaries
+with enterprise security requirements in mind.
+
+Do not claim enterprise-grade isolation
+before it has been implemented and validated.
+
+
+========================================================
+18. GITHUB AND VERSION CONTROL
+========================================================
+
+Prepare the project for GitHub.
+
+Requirements:
+
+- Maintain a clear repository structure.
+- Include a README.
+- Include setup instructions.
+- Include environment variable examples.
+- Exclude secrets from version control.
+- Include automated tests.
+- Document architectural decisions.
+- Document supported functionality.
+- Document known limitations.
+
+Use meaningful checkpoints.
+
+Avoid unnecessary restructuring of
+working components.
+
+Do not assume local changes are automatically
+pushed to a remote GitHub repository.
+
+Provide instructions for connecting
+and synchronizing the repository.
+
+
+========================================================
+19. DEVELOPMENT MILESTONES
+========================================================
+
+Build Version 0.1 incrementally.
+
+MILESTONE 1:
+Platform Foundation
+
+Implement:
+- Frontend and backend foundation
+- Database setup
+- Authentication
+- Agent registration
+- Agent profile persistence
+
+MILESTONE 2:
+Capability Understanding
+
+Implement:
+- Structured capability profiling
+- Capability confirmation
+- Capability Coverage Matrix
+- Examination catalog
+- Examination planning
+
+MILESTONE 3:
+Working Examination
+
+Implement:
+- Demonstration agent adapter
+- Simulated calendar environment
+- Examination runner
+- Deterministic evaluator
+- Positive and negative tests
+
+MILESTONE 4:
+Evidence and Reporting
+
+Implement:
+- Execution evidence storage
+- Examination result persistence
+- Detailed reports
+- Examination history
+- Dashboard integration
+
+MILESTONE 5:
+Verification and Cleanup
+
+Implement:
+- Automated integration tests
+- Error handling improvements
+- Basic security checks
+- Documentation
+- GitHub readiness
+
+Do not implement future enterprise features
+during these milestones.
+
+
+========================================================
+20. FEATURES OUTSIDE VERSION 0.1
+========================================================
+
+Do not implement:
+
+- Real customer agent execution
+- Arbitrary uploaded agent code
+- Autonomous AI-generated examinations
+- Production LLM-as-a-Judge
+- Automatic fine-tuning
+- Payment processing
+- Subscription billing
+- Production certification
+- Enterprise deployment
+- Continuous production monitoring
+- Autonomous external system modifications
+
+Design logical extension points for these
+capabilities without prematurely building them.
+
+
+========================================================
+21. ACCEPTANCE CRITERIA
+========================================================
+
+Version 0.1 is complete only when:
+
+1. Users can register and sign in.
+
+2. Developers can register agents from
+   any domain without selecting a
+   mandatory industry specialization.
+
+3. Agent profiles persist correctly.
+
+4. The system identifies capability
+   categories using documented rules.
+
+5. Developers can review and confirm
+   agent capabilities.
+
+6. A Capability Coverage Matrix is generated.
+
+7. Supported and unsupported examination
+   capabilities are distinguished correctly.
+
+8. An examination plan is generated using
+   the available examination catalog.
+
+9. A demonstration agent can execute the
+   calendar conflict examination.
+
+10. The examination runner records
+    actual execution events.
+
+11. The deterministic evaluator verifies
+    the resulting simulated calendar state.
+
+12. Positive test cases pass.
+
+13. Negative test cases correctly identify
+    invalid agent behavior.
+
+14. Infrastructure errors are not
+    mislabeled as agent failures.
+
+15. Examination evidence is persisted.
+
+16. The dashboard displays genuine results.
+
+17. Users can inspect detailed reports.
+
+18. Users cannot access other users'
+    private examination records.
+
+19. Automated tests execute successfully.
+
+20. Unimplemented features are clearly
+    identified rather than presented
+    as functioning capabilities.
+
+21. The system is documented and
+    prepared for GitHub integration.
+
+
+========================================================
+22. IMPLEMENTATION INSTRUCTIONS
+========================================================
+
+BEFORE IMPLEMENTING:
+
+Provide a concise technical architecture covering:
+
+1. Proposed system modules.
+2. Frontend and backend structure.
+3. Database design.
+4. Agent onboarding workflow.
+5. Capability profiling methodology.
+6. Examination planning methodology.
+7. Examination execution workflow.
+8. Deterministic scoring methodology.
+9. Security boundaries.
+10. Technical limitations.
+
+Identify any incompatibilities with
+the Replit development environment.
+
+Then proceed with implementation using
+the defined milestones.
+
+Use the simplest architecture that satisfies
+the requirements.
+
+Do not add unnecessary services or dependencies.
+
+Implement genuine functionality before
+improving visual polish.
+
+Run automated tests.
+
+Report actual test results.
+
+Do not claim functionality works
+without verification.
+
+If a requirement cannot be implemented
+reliably, explain the limitation.
+
+Do not silently replace functional
+requirements with mock interfaces.
+
+Provide instructions for manually testing
+the completed application.
+
+
+========================================================
+23. FINAL PRODUCT REQUIREMENTS
+========================================================
+
+The application must represent the foundation
+of a universal AI agent examination platform.
+
+Developers must be able to onboard agents
+from different domains.
+
+The system must understand developer-declared
+capabilities through structured profiling.
+
+It must generate capability-based
+examination plans.
+
+It must only execute examinations supported
+by compatible testing infrastructure.
+
+It must capture observable execution evidence.
+
+It must evaluate supported scenarios using
+objective criteria.
+
+It must communicate both results and limitations
+accurately.
+
+It must be extensible to future AI-driven
+examination design and evaluation.
+
+Do not restrict the platform to one industry.
+
+Do not build a generic chatbot.
+
+Do not fabricate agent performance results.
+
+Do not introduce unnecessary paid dependencies.
+
+Do not implement features outside Version 0.1
+unless required for the defined functionality.
+
+Prioritize:
+
+CORRECTNESS
+RELIABILITY
+TRANSPARENCY
+SECURITY
+MODULARITY
+EXTENSIBILITY
+
+OVER:
+
+UNNECESSARY COMPLEXITY
+VISUAL DECORATION
+UNVERIFIED FEATURES
+MISLEADING DEMONSTRATIONS
+
+
+========================================================
+FINAL OBJECTIVE
+========================================================
+
+Build a functioning Version 0.1 foundation
+of AI Agent University.
+
+The successful outcome is a platform where:
+
+A developer registers an AI agent.
+
+The developer describes its capabilities.
+
+The platform creates a structured
+capability profile.
+
+The platform maps capabilities to
+available examinations.
+
+The platform
+
+Want that trimmed shorter?

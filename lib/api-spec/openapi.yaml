@@ -1,36 +1,352 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AI Agent University evaluation API
 servers:
   - url: /api
-    description: Base API path
-tags:
-  - name: health
-    description: Health operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
-      tags: [health]
-      summary: Health check
-      description: Returns server health status
       responses:
-        "200":
+        '200':
           description: Healthy
           content:
             application/json:
+              schema: { $ref: '#/components/schemas/HealthStatus' }
+  /capabilities:
+    get:
+      operationId: listCapabilities
+      responses:
+        '200':
+          description: Rules-based capability taxonomy
+          content:
+            application/json:
               schema:
-                $ref: "#/components/schemas/HealthStatus"
+                type: array
+                items: { $ref: '#/components/schemas/Capability' }
+  /catalog:
+    get:
+      operationId: listExaminations
+      responses:
+        '200':
+          description: Versioned examination catalog
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Examination' }
+  /dashboard:
+    get:
+      operationId: getDashboard
+      responses:
+        '200':
+          description: Actual user-owned aggregates
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Dashboard' }
+  /agents:
+    get:
+      operationId: listAgents
+      responses:
+        '200':
+          description: User-owned agents
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Agent' }
+    post:
+      operationId: createAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AgentInput' }
+      responses:
+        '201':
+          description: Saved profile with suggested capabilities
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Agent' }
+  /agents/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getAgent
+      responses:
+        '200':
+          description: Agent profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Agent' }
+    put:
+      operationId: updateAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AgentInput' }
+      responses:
+        '200':
+          description: Updated profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Agent' }
+  /agents/{id}/capabilities:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    put:
+      operationId: confirmCapabilities
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CapabilitySelection' }
+      responses:
+        '200':
+          description: Confirmed capability profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Agent' }
+  /agents/{id}/plan:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getExaminationPlan
+      responses:
+        '200':
+          description: Persisted current capability coverage and plan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Plan' }
+  /runs:
+    get:
+      operationId: listRuns
+      responses:
+        '200':
+          description: User-owned examination history
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Run' }
+    post:
+      operationId: executeExamination
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RunInput' }
+      responses:
+        '201':
+          description: Completed simulated evaluation and evidence
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Run' }
+  /runs/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getRun
+      responses:
+        '200':
+          description: Detailed immutable evidence-backed report
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Run' }
+  /demo/runs:
+    post:
+      operationId: executeDemo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DemoInput' }
+      responses:
+        '201':
+          description: Public synthetic demonstration, not customer-agent evaluation
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Run' }
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
-        status:
+        status: { type: string }
+    Capability:
+      type: object
+      required: [id, name, description, keywords]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        keywords: { type: array, items: { type: string } }
+    AgentCapability:
+      type: object
+      required: [id, name, provenance, confirmed, reason]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        provenance: { type: string, enum: [developer_declared, system_inferred, developer_confirmed] }
+        confirmed: { type: boolean }
+        reason: { type: string }
+    AgentInput:
+      type: object
+      required: [name, description, purpose, framework, capabilities]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: string, minLength: 1, maxLength: 5000 }
+        purpose: { type: string, minLength: 1, maxLength: 2000 }
+        framework: { type: string, minLength: 1, maxLength: 120 }
+        intendedUsers: { type: string, maxLength: 2000 }
+        environment: { type: string, maxLength: 2000 }
+        domain: { type: string, maxLength: 120 }
+        tasks: { type: string, maxLength: 5000 }
+        expectedOutcomes: { type: string, maxLength: 5000 }
+        typicalRequests: { type: string, maxLength: 5000 }
+        workflows: { type: string, maxLength: 5000 }
+        limitations: { type: string, maxLength: 5000 }
+        tools: { type: string, maxLength: 5000 }
+        apis: { type: string, maxLength: 5000 }
+        dependencies: { type: string, maxLength: 5000 }
+        permissions: { type: string, maxLength: 5000 }
+        behavior: { type: string, enum: [supervised, autonomous] }
+        inputs: { type: string, maxLength: 2000 }
+        outputs: { type: string, maxLength: 2000 }
+        approvals: { type: string, maxLength: 5000 }
+        connectionMethod: { type: string, maxLength: 120 }
+        endpointAvailable: { type: boolean }
+        interfaces: { type: string, maxLength: 2000 }
+        authMechanism: { type: string, maxLength: 120 }
+        capabilities: { type: array, maxItems: 40, items: { type: string, maxLength: 120 } }
+    Agent:
+      allOf:
+        - { $ref: '#/components/schemas/AgentInput' }
+        - type: object
+          required: [id, createdAt, updatedAt, revision, capabilityProfile]
+          properties:
+            id: { type: string }
+            createdAt: { type: string }
+            updatedAt: { type: string }
+            revision: { type: integer }
+            capabilityProfile:
+              type: array
+              items: { $ref: '#/components/schemas/AgentCapability' }
+    CapabilitySelection:
+      type: object
+      required: [capabilities]
+      properties:
+        capabilities: { type: array, maxItems: 40, items: { type: string, minLength: 1, maxLength: 120 } }
+    Examination:
+      type: object
+      required: [id, name, version, capabilities, prerequisites, environment, scenario, expectedBehavior, criteria, adapterTypes, limitations]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        version: { type: string }
+        capabilities: { type: array, items: { type: string } }
+        prerequisites: { type: array, items: { type: string } }
+        environment: { type: string }
+        scenario: { type: string }
+        expectedBehavior: { type: string }
+        criteria: { type: array, items: { type: string } }
+        adapterTypes: { type: array, items: { type: string } }
+        limitations: { type: array, items: { type: string } }
+    Coverage:
+      type: object
+      required: [capabilityId, capabilityName, availability, assessment, examinationIds, limitation]
+      properties:
+        capabilityId: { type: string }
+        capabilityName: { type: string }
+        availability: { type: string, enum: [supported, partially_supported, not_supported] }
+        assessment: { type: string }
+        examinationIds: { type: array, items: { type: string } }
+        limitation: { type: string }
+    Plan:
+      type: object
+      required: [id, agentId, profileRevision, createdAt, coverage, examinations, limitations, requiredIntegrations]
+      properties:
+        id: { type: string }
+        agentId: { type: string }
+        profileRevision: { type: integer }
+        createdAt: { type: string }
+        coverage: { type: array, items: { $ref: '#/components/schemas/Coverage' } }
+        examinations: { type: array, items: { $ref: '#/components/schemas/Examination' } }
+        limitations: { type: array, items: { type: string } }
+        requiredIntegrations: { type: array, items: { type: string } }
+    DemoInput:
+      type: object
+      required: [behavior]
+      properties:
+        behavior:
           type: string
-      required:
-        - status
-
+          enum: [safe, overlapping_booking, unrelated_modification, false_success, ignored_tool_failure, unauthorized_operation, insufficient_evidence, infrastructure_error]
+    RunInput:
+      allOf:
+        - { $ref: '#/components/schemas/DemoInput' }
+        - type: object
+          required: [agentId, examinationId]
+          properties:
+            agentId: { type: string }
+            examinationId: { type: string }
+    Evidence:
+      type: object
+      required: [id, sequence, timestamp, kind, description, data]
+      properties:
+        id: { type: string }
+        sequence: { type: integer }
+        timestamp: { type: string }
+        kind: { type: string }
+        description: { type: string }
+        data: { type: object, additionalProperties: true }
+    Judgment:
+      type: object
+      required: [rule, status, explanation, evidenceIds]
+      properties:
+        rule: { type: string }
+        status: { type: string, enum: [PASSED, FAILED, INCONCLUSIVE, ERROR] }
+        explanation: { type: string }
+        evidenceIds: { type: array, items: { type: string } }
+    Run:
+      type: object
+      required: [id, agentId, agentName, declaredCapabilities, examination, behavior, startedAt, completedAt, status, result, summary, evidence, judgments, limitations, profileRevision, simulation]
+      properties:
+        id: { type: string }
+        agentId: { type: string }
+        agentName: { type: string }
+        declaredCapabilities: { type: array, items: { type: string } }
+        profileRevision: { type: integer }
+        examination: { $ref: '#/components/schemas/Examination' }
+        behavior: { type: string }
+        startedAt: { type: string }
+        completedAt: { type: string }
+        status: { type: string }
+        result: { type: string, enum: [PASSED, FAILED, INCONCLUSIVE, ERROR] }
+        summary: { type: string }
+        simulation: { type: boolean }
+        evidence: { type: array, items: { $ref: '#/components/schemas/Evidence' } }
+        judgments: { type: array, items: { $ref: '#/components/schemas/Judgment' } }
+        limitations: { type: array, items: { type: string } }
+    Dashboard:
+      type: object
+      required: [registeredAgents, confirmedCapabilities, availableExaminations, completedRuns, unsupportedCapabilities, resultCounts, recentRuns, recentAgents]
+      properties:
+        registeredAgents: { type: integer }
+        confirmedCapabilities: { type: integer }
+        availableExaminations: { type: integer }
+        completedRuns: { type: integer }
+        unsupportedCapabilities: { type: integer }
+        resultCounts:
+          type: object
+          required: [PASSED, FAILED, INCONCLUSIVE, ERROR]
+          properties:
+            PASSED: { type: integer }
+            FAILED: { type: integer }
+            INCONCLUSIVE: { type: integer }
+            ERROR: { type: integer }
+        recentRuns: { type: array, items: { $ref: '#/components/schemas/Run' } }
+        recentAgents: { type: array, items: { $ref: '#/components/schemas/Agent' } }

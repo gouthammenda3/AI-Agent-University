@@ -5,17 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "export NODE_ENV=development && pnpm run build && pnpm run start",
-    "build": "node ./build.mjs",
+    "build": "uv sync --frozen --project ../.. && node ./build.mjs",
     "start": "node --enable-source-maps ./dist/index.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate:dev": "cd ../.. && PYTHONPATH=artifacts/api-server uv run python -m python.migrate",
+    "test": "cd ../.. && PYTHONPATH=artifacts/api-server uv run pytest artifacts/api-server/python/tests -q"
   },
   "dependencies": {
+    "@clerk/express": "^2.1.83",
+    "@clerk/shared": "^4.41.1",
     "@workspace/api-zod": "workspace:*",
     "@workspace/db": "workspace:*",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "drizzle-orm": "catalog:",
     "express": "^5.3.0",
+    "http-proxy-middleware": "^4.2.0",
     "pino": "^9.14.0",
     "pino-http": "^10.5.0"
   },
