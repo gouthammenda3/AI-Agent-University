@@ -34,7 +34,12 @@ export default function Landing() {
 
   return (
     <Shell flush>
-      <div className="glow-bg" aria-hidden="true" />
+      <div className="glow-bg" aria-hidden="true">
+        <span className="ambient-shape ambient-shape-indigo" />
+        <span className="ambient-shape ambient-shape-mint" />
+        <span className="ambient-shape ambient-shape-coral" />
+        <span className="ambient-orbit" />
+      </div>
       <section className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-14 text-center sm:pt-20">
         <h1 className="rise text-4xl font-semibold leading-[1.05] sm:text-6xl">Find out what your agent can actually do</h1>
         <p className="rise mt-4 text-base text-foreground/65 sm:text-lg" style={{ animationDelay: "80ms" }}>Describe it. We map its capabilities and examine them with evidence.</p>

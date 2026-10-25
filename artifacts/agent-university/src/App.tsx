@@ -19,6 +19,7 @@ import Catalog from "@/pages/catalog";
 import History from "@/pages/history";
 import Report from "@/pages/report";
 import Demo from "@/pages/demo";
+import { HowItWorks, Pricing, Security } from "@/pages/product-info";
 
 const queryClient = new QueryClient();
 
@@ -66,7 +67,7 @@ const clerkAppearance = {
     footerActionLink: "!text-[#e0502f] !font-semibold",
     logoBox: "justify-center",
     logoImage: "h-10 w-10",
-    formButtonPrimary: "!rounded-full !bg-[#1c2038] hover:!bg-[#2b3052]",
+    formButtonPrimary: "!rounded-full !bg-[#1c2038] !text-white hover:!bg-[#2b3052] disabled:!bg-[#1c2038] disabled:!text-white disabled:!opacity-100",
   },
 };
 
@@ -166,6 +167,9 @@ function ClerkProviderWithRoutes() {
               <Route path="/history" component={PHistory} />
               <Route path="/reports/:id" component={PReport} />
               <Route path="/demo" component={Demo} />
+              <Route path="/how-it-works" component={HowItWorks} />
+              <Route path="/security" component={Security} />
+              <Route path="/pricing" component={Pricing} />
               <Route component={NotFound} />
             </Switch>
           </RoutedErrorBoundary>

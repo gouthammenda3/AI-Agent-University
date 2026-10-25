@@ -40,7 +40,10 @@ export default function Dashboard() {
           </section>
           <div className="grid gap-8 lg:grid-cols-2">
             <section>
-              <h2 className="mb-3 text-xl font-semibold">Recent runs</h2>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-semibold">Recent runs</h2>
+                <Link href="/history" className="btn text-xs" data-testid="link-dashboard-history">View private history <span aria-hidden="true">→</span></Link>
+              </div>
               {d.recentRuns.length === 0 ? <Empty title="No runs yet" body="Run a simulated examination from an agent's run setup." /> : (
                 <ul className="space-y-2">{d.recentRuns.map((r) => (
                   <li key={r.id}><Link href={`/reports/${r.id}`} className="panel flex flex-wrap items-center gap-2 p-3 text-sm hover:bg-secondary" data-testid={`link-run-${r.id}`}>
