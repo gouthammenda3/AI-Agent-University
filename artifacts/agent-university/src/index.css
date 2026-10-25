@@ -337,64 +337,136 @@ h1,h2,h3,.display{font-family:var(--app-font-serif);letter-spacing:-0.02em}
 .auth-art-side{position:relative;display:flex;min-height:100dvh;align-items:center;justify-content:center;overflow:hidden;padding:clamp(24px,4vw,58px);background:#4a45b8}
 .auth-art-side::before{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 78% 12%,rgba(255,199,79,.96),transparent 27%),radial-gradient(ellipse at 7% 76%,rgba(255,105,137,.88),transparent 35%),radial-gradient(ellipse at 60% 88%,rgba(50,218,191,.76),transparent 37%),radial-gradient(ellipse at 43% 34%,rgba(180,116,255,.72),transparent 33%),linear-gradient(142deg,#3042ac 0%,#4e47bf 46%,#914db0 100%)}
 .auth-art-side::after{position:absolute;inset:0;pointer-events:none;content:"";opacity:.17;background-image:radial-gradient(rgba(255,255,255,.88) .8px,transparent .8px);background-size:20px 20px;mask-image:linear-gradient(140deg,#000,transparent 75%)}
-.ceremony{position:relative;z-index:1;width:min(100%,760px);height:min(92dvh,840px);min-height:650px;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.72);border-radius:32px;background:linear-gradient(155deg,rgba(255,255,255,.43),rgba(255,238,204,.2));box-shadow:0 30px 80px -46px rgba(35,27,83,.52),inset 0 1px rgba(255,255,255,.82)}
-.ceremony-paper{position:absolute;inset:0;overflow:hidden}
-.ceremony-orbit{position:absolute;display:block;border:1px solid rgba(87,99,122,.14);border-radius:50%}
-.orbit-one{top:7%;right:-14%;width:64%;aspect-ratio:1;box-shadow:0 0 0 18px rgba(255,255,255,.14),0 0 0 44px rgba(255,255,255,.1)}
-.orbit-two{top:22%;left:-24%;width:56%;aspect-ratio:1;border-style:dashed;animation:orbit-turn 54s linear infinite}
-.confetti{position:absolute;width:7px;height:18px;border-radius:8px;background:#ef8a69;opacity:.8;transform:rotate(31deg)}
-.confetti-a{top:25%;left:12%;background:#e78368}.confetti-b{top:13%;right:21%;height:12px;background:#e5b33c;transform:rotate(-35deg)}.confetti-c{top:40%;right:8%;height:10px;background:#7775b7}.confetti-d{top:60%;left:8%;background:#54a88e;transform:rotate(-28deg)}.confetti-e{top:30%;right:41%;width:5px;height:5px;border-radius:50%;background:#dfad47}
-.ceremony-heading{position:absolute;z-index:2;top:7%;left:8%}
-.ceremony-label{font-size:9px;color:#706b78}
-.ceremony-label span{width:6px;height:6px;background:#e6a83c;box-shadow:0 0 0 3px rgba(230,168,60,.2)}
-.ceremony-heading h2{margin:17px 0 8px;color:#302744;font-family:var(--app-font-serif);font-size:clamp(32px,4vw,47px);line-height:.97;letter-spacing:-.06em}
-.ceremony-heading h2 i{color:#d65d42;font-style:normal}
-.ceremony-heading p{margin:0;color:#716b7b;font-size:12px}
-.ceremony-stage{position:absolute;inset:22% 0 13%;overflow:hidden}
-.stage-halo{position:absolute;top:12%;left:23%;width:69%;height:71%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,251,218,.8),rgba(255,248,220,.27) 51%,transparent 73%);filter:blur(3px)}
-.stage-arch{position:absolute;top:2%;right:4%;width:62%;height:94%;border:2px solid rgba(123,112,139,.18);border-bottom:0;border-radius:50% 50% 0 0/34% 34% 0 0}
-.stage-arch::before{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.75);border-bottom:0;border-radius:inherit;content:""}
-.stage-arch span:first-child{position:absolute;top:20%;left:13%;width:9px;height:9px;border-radius:50%;background:#f4c653;box-shadow:0 0 0 7px rgba(244,198,83,.14)}
-.stage-arch span:last-child{position:absolute;top:35%;right:5%;width:7px;height:7px;border-radius:50%;background:#ed866c;box-shadow:0 0 0 6px rgba(237,134,108,.14)}
-.stage-lights{position:absolute;top:19%;left:16%;display:flex;width:68%;justify-content:space-between}
-.stage-lights i{width:5px;height:5px;border-radius:50%;background:#e5b344;box-shadow:0 0 12px 3px rgba(255,217,126,.55)}
-.stage-platform{position:absolute;left:7%;width:89%;border:1px solid rgba(255,255,255,.72);border-radius:50%;transform:rotate(-2deg)}
-.platform-back{bottom:10%;height:23%;background:linear-gradient(180deg,rgba(255,251,235,.82),rgba(197,220,208,.7));box-shadow:0 18px 30px -22px rgba(63,59,86,.42)}
-.platform-front{bottom:2%;left:15%;width:75%;height:18%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(234,183,145,.4));box-shadow:0 16px 26px -22px rgba(59,48,75,.38)}
-.master-spotlight{position:absolute;right:-3%;bottom:6%;width:48%;height:82%;background:linear-gradient(145deg,transparent 15%,rgba(255,222,136,.22),transparent 75%);clip-path:polygon(52% 0,100% 100%,0 100%)}
-.ceremony-master{position:absolute;z-index:2;right:1%;bottom:9%;width:39%;height:76%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 90%;animation:professor-welcome 5.8s ease-in-out infinite}
-.ceremony-master img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 11px 8px rgba(58,43,62,.14))}
-.graduate{position:absolute;z-index:3;bottom:9%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;animation:grad-arrive 8s ease-in-out infinite}
-.graduate img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 6px rgba(49,58,74,.13))}
-.graduate-one{left:5%;width:22%;height:53%;animation-delay:0s}
-.graduate-two{left:25%;width:22%;height:52%;animation-delay:2.5s}
-.graduate-three{left:46%;width:24%;height:56%;animation-delay:5s}
-.graduate-four{left:68%;width:21%;height:52%;animation-delay:7.5s}
-.medal-flights{position:absolute;z-index:4;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.flight{opacity:0;animation:medal-appear 10s linear infinite}
-.flight-one{animation-delay:0s}.flight-two{animation-delay:2.5s}.flight-three{animation-delay:5s}.flight-four{animation-delay:7.5s}
-.flight use{filter:drop-shadow(0 2px 2px rgba(65,47,34,.35))}
-.stage-spark{position:absolute;z-index:4;width:8px;height:8px;border:2px solid #e9af3e;border-radius:50%;animation:spark-pop 2.6s ease-in-out infinite}
-.spark-one{left:21%;top:54%}.spark-two{left:52%;top:43%;width:6px;height:6px;animation-delay:.8s}.spark-three{right:19%;top:57%;width:5px;height:5px;animation-delay:1.4s}
-.ceremony-nameplate{position:absolute;z-index:5;right:8%;bottom:8%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.78);border-radius:13px;background:rgba(255,252,240,.78);box-shadow:0 7px 22px -15px rgba(55,44,70,.34);backdrop-filter:blur(8px)}
-.nameplate-seal{display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:#32294c;color:#ffe6a1;font-family:var(--app-font-serif);font-size:15px}
-.ceremony-nameplate strong,.ceremony-nameplate small{display:block}.ceremony-nameplate strong{color:#37304b;font-family:var(--app-font-serif);font-size:12px}.ceremony-nameplate small{margin-top:2px;color:#777181;font-size:9px}
-.nameplate-stamp{margin-left:8px;padding-left:10px;border-left:1px solid #ddd3c3;color:#a17035;font-family:var(--app-font-mono);font-size:7px;line-height:1.45;letter-spacing:.08em}
-.ceremony-caption{position:absolute;z-index:5;right:8%;bottom:2.4%;left:8%;display:flex;align-items:flex-start;gap:10px;color:#655f70;font-size:10px;line-height:1.55}
-.caption-mark{width:8px;height:8px;flex:none;margin:3px 2px 0 1px;border-radius:50%;background:#d65d42;box-shadow:0 0 0 4px rgba(214,93,66,.13)}
-.ceremony-caption strong{font-weight:600;color:#4e485e}
-@keyframes professor-welcome{0%,100%{transform:rotate(0) translateY(0)}48%{transform:rotate(-1.2deg) translateY(-5px)}58%{transform:rotate(1deg) translateY(-2px)}}
-@keyframes grad-arrive{0%{transform:translate(-42vw,8px) rotate(-3deg)}17%{transform:translate(0,0) rotate(0)}20%{transform:translate(0,-8px) rotate(-2deg)}23%{transform:translate(0,0) rotate(2deg)}26%,100%{transform:translate(0,0) rotate(0)}}
-@keyframes medal-appear{0%,43%,100%{opacity:0}46%,67%{opacity:1}72%,99%{opacity:0}}
-@keyframes spark-pop{0%,100%{transform:scale(.65);opacity:.3}50%{transform:scale(1.2);opacity:.9}}
-@keyframes orbit-turn{to{transform:rotate(360deg)}}
-@media(max-width:980px){.auth-shell{grid-template-columns:minmax(370px,48%) minmax(0,52%)}.auth-form-side{padding-inline:clamp(24px,4vw,52px)}.auth-art-side{padding:22px}.ceremony{min-height:590px;height:90dvh}.ceremony-stage{inset:25% 0 14%}}
-@media(max-width:760px){.auth-shell{display:flex;min-height:100dvh;flex-direction:column}.auth-form-side{min-height:auto;padding:22px clamp(20px,6vw,38px) 20px}.auth-brand{font-size:15px}.auth-form-content{max-width:480px;margin:38px auto 18px;padding:0}.auth-form-content h1{font-size:47px;margin-top:17px}.auth-intro{margin-bottom:20px}.auth-privacy{margin-top:14px}.auth-form-footer{display:none}.auth-art-side{min-height:550px;padding:18px 16px 26px}.ceremony{width:min(100%,600px);height:610px;min-height:0}.ceremony-heading{top:7%}.ceremony-stage{inset:22% 0 13%}.ceremony-heading h2{font-size:39px}}
-@media(max-width:460px){.auth-form-content h1{font-size:42px}.auth-art-side{min-height:495px;padding:12px 12px 20px}.ceremony{height:510px;border-radius:24px}.ceremony-heading{left:7%;top:6%}.ceremony-heading h2{margin-top:13px;font-size:33px}.ceremony-heading p{max-width:210px;font-size:10px}.ceremony-stage{inset:25% -5% 14%}.ceremony-master{width:39%;height:70%;right:0}.graduate-one{left:1%;width:23%}.graduate-two{left:23%;width:22%}.graduate-three{left:46%;width:23%}.graduate-four{left:68%;width:20%}.ceremony-nameplate{right:5%;bottom:8%;gap:7px;padding:7px 8px}.nameplate-seal{width:24px;height:24px}.ceremony-nameplate strong{font-size:11px}.ceremony-nameplate small{font-size:8px}.nameplate-stamp{margin-left:3px;padding-left:7px;font-size:6px}.ceremony-caption{right:6%;left:6%;bottom:2%;font-size:9px}}
-@media(prefers-reduced-motion:reduce){.ceremony-orbit,.ceremony-master,.graduate,.flight,.stage-spark{animation:none!important}.flight{opacity:0!important}.graduate{transform:none!important}.ceremony-master{transform:none!important}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .btn:hover,.chip:hover{transform:none}
 }
 @media(max-width:900px){.how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Landing: saturated pigment forms orbit a warm paper field, keeping the writing legible. */
+.glow-bg{
+  background:
+    radial-gradient(ellipse at 53% 42%,rgba(255,250,231,.97) 0%,rgba(255,250,231,.82) 28%,transparent 58%),
+    linear-gradient(132deg,#f8d9b8 0%,#f7ead3 42%,#d4e8d2 100%);
+}
+.glow-bg::before{
+  background:
+    radial-gradient(ellipse at 80% 14%,rgba(255,117,84,.84),transparent 24%),
+    radial-gradient(ellipse at 9% 34%,rgba(225,190,53,.78),transparent 22%),
+    radial-gradient(ellipse at 78% 83%,rgba(50,139,130,.72),transparent 30%),
+    radial-gradient(ellipse at 14% 90%,rgba(192,111,89,.58),transparent 24%);
+  mix-blend-mode:multiply;
+}
+.glow-bg::after{
+  opacity:.14;
+  background-image:radial-gradient(rgba(39,35,49,.42) .65px,transparent .65px);
+  background-size:19px 19px;
+  mask-image:linear-gradient(120deg,#000 0%,transparent 80%);
+}
+.ambient-shape{animation:none!important;filter:none!important}
+.ambient-shape-indigo{
+  top:5%;right:-10%;width:min(53vw,690px);height:min(44vw,540px);
+  border-radius:43% 57% 65% 35%/41% 35% 65% 59%;transform:rotate(-16deg);
+  background:linear-gradient(142deg,#ef7055 2%,#ef9a52 47%,#e4c64a 100%);opacity:.88;
+}
+.ambient-shape-mint{
+  bottom:-35%;left:-13%;width:min(64vw,790px);height:min(47vw,550px);
+  border-radius:58% 42% 45% 55%/62% 40% 60% 38%;transform:rotate(12deg);
+  background:linear-gradient(135deg,#2c857b 5%,#65aaa0 50%,#a5bd73 100%);opacity:.83;
+}
+.ambient-shape-coral{
+  top:25%;left:8%;width:clamp(140px,19vw,250px);aspect-ratio:1;border-radius:50% 50% 18% 50%;
+  transform:rotate(36deg);background:linear-gradient(145deg,#e7bd48,#ef8264);opacity:.72;
+}
+.ambient-orbit{display:none}
+.prompt{
+  border:1px solid rgba(58,48,43,.16);
+  background:rgba(255,252,243,.95);
+  box-shadow:0 26px 62px -33px rgba(79,48,40,.38),0 3px 9px rgba(93,64,51,.08);
+}
+.prompt:focus-within{box-shadow:0 0 0 4px hsl(var(--ring)/.2),0 30px 70px -32px rgba(79,48,40,.46)}
+.chip{background:rgba(255,252,243,.84);border-color:rgba(67,56,50,.2);color:#302a3a}
+.chip:hover{background:#fff8e9;border-color:#d75e43}
+.landing-disclaimer{margin-top:1rem;color:#574c50;font-size:.76rem;letter-spacing:.015em}
+@media(min-width:768px){
+  [data-testid="form-intake"]{padding:1.3rem}
+  [data-testid="form-intake"] textarea{min-height:94px;font-size:1.08rem;line-height:1.6}
+  [data-testid="form-intake"] .btn{min-height:48px;padding-inline:1.4rem;font-size:.95rem}
+}
+
+/* Auth: larger, generous controls against the same warm ink and coral. */
+.auth-shell{
+  grid-template-columns:minmax(450px,48%) minmax(0,52%);
+  overflow:visible;
+  background:#f6f0e3;
+}
+.auth-form-side{min-height:100dvh;padding:clamp(25px,4vw,62px) clamp(28px,5vw,76px);background:#f8f3e7}
+.auth-form-content{max-width:500px;padding:30px 0 26px}
+.auth-form-content h1{font-size:clamp(50px,5vw,70px);margin:25px 0 14px;line-height:.99}
+.auth-intro{max-width:420px;font-size:16px;line-height:1.7;margin-bottom:29px}
+.auth-kicker{font-size:11px}
+.auth-privacy{font-size:12px;margin-top:20px}
+.auth-form-footer{font-size:10px}
+.auth-art-side{
+  min-width:0;padding:clamp(25px,4vw,58px);
+  background:#302248;
+}
+.auth-art-side::before{
+  background:
+    radial-gradient(ellipse at 83% 8%,rgba(241,157,51,.88),transparent 30%),
+    radial-gradient(ellipse at 7% 78%,rgba(228,74,102,.78),transparent 36%),
+    radial-gradient(ellipse at 70% 92%,rgba(34,157,143,.72),transparent 38%),
+    linear-gradient(145deg,#37204d 0%,#422b77 48%,#8b395e 100%);
+}
+.ceremony{
+  position:relative;z-index:1;display:flex;width:min(100%,810px);height:min(90dvh,900px);min-height:620px;
+  flex-direction:column;gap:clamp(13px,2vh,22px);padding:clamp(17px,2.2vw,30px);
+  border:1px solid rgba(255,255,255,.56);border-radius:28px;
+  background:rgba(255,246,226,.96);
+  box-shadow:0 36px 90px -44px rgba(20,13,41,.7),inset 0 1px rgba(255,255,255,.9);
+}
+.ceremony-heading{position:relative;z-index:1;top:auto;left:auto;flex:none}
+.ceremony-label{font-size:10px;letter-spacing:.13em;color:#62566c}
+.ceremony-label span{width:7px;height:7px;background:#e46448;box-shadow:0 0 0 4px rgba(228,100,72,.15)}
+.ceremony-heading h2{
+  margin:12px 0 0;color:#30243f;font-size:clamp(30px,3.4vw,46px);
+  line-height:1.01;letter-spacing:-.055em;
+}
+.ceremony-heading h2 i{color:#d65d42;font-style:normal}
+.ceremony-image-wrap{
+  position:relative;z-index:1;flex:1;min-height:0;overflow:hidden;
+  border:1px solid rgba(61,39,54,.14);border-radius:18px;background:#19132f;
+  box-shadow:0 18px 35px -26px rgba(40,22,45,.7);
+}
+.ceremony-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.ceremony-caption{
+  position:relative;z-index:1;right:auto;bottom:auto;left:auto;display:flex;flex:none;
+  align-items:center;gap:11px;color:#554c60;font-size:12px;line-height:1.5;
+}
+.caption-mark{width:9px;height:9px;flex:none;border-radius:50%;background:#d65d42;box-shadow:0 0 0 4px rgba(214,93,66,.13)}
+.auth-clerk{max-width:500px}
+@media(max-width:980px){
+  .auth-shell{grid-template-columns:minmax(410px,50%) minmax(0,50%)}
+  .auth-form-side{padding-inline:clamp(22px,3.4vw,42px)}
+  .auth-art-side{padding:20px}
+  .ceremony{min-height:560px;height:88dvh}
+}
+@media(max-width:760px){
+  .auth-shell{display:flex;min-height:100dvh;flex-direction:column;overflow:visible}
+  .auth-form-side{min-height:auto;padding:22px clamp(20px,6vw,38px) 25px}
+  .auth-form-content{max-width:520px;margin:36px auto 20px;padding:0}
+  .auth-form-content h1{font-size:clamp(48px,10vw,62px);margin-top:20px}
+  .auth-intro{font-size:16px;margin-bottom:25px}
+  .auth-art-side{min-height:0;padding:18px 16px 25px}
+  .ceremony{width:min(100%,640px);height:auto;min-height:0;aspect-ratio:auto;padding:17px}
+  .ceremony-image-wrap{height:clamp(290px,75vw,470px);flex:none}
+}
+@media(max-width:420px){
+  .auth-form-side{padding-inline:18px}
+  .auth-form-content{margin-top:30px}
+  .auth-form-content h1{font-size:46px}
+  .ceremony{padding:13px;border-radius:21px}
+  .ceremony-image-wrap{height:280px}
+  .ceremony-heading h2{font-size:30px}
+}
 @media(max-width:540px){.how-grid{grid-template-columns:1fr}.how-step{min-height:150px}.ambient-shape-indigo{top:4%;right:-38%;width:95vw;height:74vw}.ambient-shape-mint{bottom:-8%;left:-42%;width:112vw;height:82vw}.ambient-shape-coral{top:34%;left:-16%;width:36vw}.ambient-orbit{top:12%;left:57%;width:34vw}.pricing-panel{flex-direction:column;gap:1rem}}

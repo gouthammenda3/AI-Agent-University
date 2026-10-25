@@ -42,7 +42,7 @@ export default function Landing() {
       </div>
       <section className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-14 text-center sm:pt-20">
         <h1 className="rise text-4xl font-semibold leading-[1.05] sm:text-6xl">Find out what your agent can actually do</h1>
-        <p className="rise mt-4 text-base text-foreground/65 sm:text-lg" style={{ animationDelay: "80ms" }}>Describe it. We map its capabilities and examine them with evidence.</p>
+        <p className="rise mt-4 text-base text-foreground/65 sm:text-lg" style={{ animationDelay: "80ms" }}>Describe it. Build a clearer picture of its capabilities, with evidence.</p>
 
         <form onSubmit={submit} className="prompt rise mt-9 w-full p-4 text-left" style={{ animationDelay: "160ms" }} data-testid="form-intake">
           <label htmlFor="intake" className="sr-only">Describe your agent</label>
@@ -72,6 +72,9 @@ export default function Landing() {
           <Link href="/demo" className="font-semibold underline underline-offset-4 hover:text-accent" data-testid="link-hero-demo">Run the simulated demo</Link>
           {" "}or{" "}
           <Link href="/catalog" className="font-semibold underline underline-offset-4 hover:text-accent" data-testid="link-hero-catalog">browse available examinations</Link>.
+        </p>
+        <p className="landing-disclaimer rise" style={{ animationDelay: "400ms" }}>
+          No formal assessment or certificate is issued.
         </p>
       </section>
     </Shell>
