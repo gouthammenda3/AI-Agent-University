@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Logo } from "@/components/bits";
+import { hasDraft } from "@/lib/draft";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import Agents from "@/pages/agents";
@@ -45,52 +46,37 @@ const clerkAppearance = {
     logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
   },
   variables: {
-    colorPrimary: "#6f2232",
-    colorForeground: "#1c2130",
-    colorMutedForeground: "#586071",
-    colorDanger: "#a8281f",
-    colorBackground: "#fbf8ef",
-    colorInput: "#fbf8ef",
-    colorInputForeground: "#1c2130",
-    colorNeutral: "#8f8670",
-    fontFamily: "'IBM Plex Sans', sans-serif",
-    borderRadius: "0.25rem",
+    colorPrimary: "#1c2038",
+    colorForeground: "#171a2e",
+    colorMutedForeground: "#5a6076",
+    colorDanger: "#b3261e",
+    colorBackground: "#ffffff",
+    colorInput: "#ffffff",
+    colorInputForeground: "#171a2e",
+    colorNeutral: "#6b7088",
+    fontFamily: "'DM Sans', sans-serif",
+    borderRadius: "0.75rem",
   },
   elements: {
     rootBox: "w-full flex justify-center",
-    cardBox: "bg-[#fbf8ef] border border-[#d6cfbc] w-[440px] max-w-full overflow-hidden",
+    cardBox: "bg-white/95 backdrop-blur border border-white w-[440px] max-w-full overflow-hidden !rounded-3xl shadow-[0_30px_60px_-28px_rgba(23,26,46,0.45)]",
     card: "!shadow-none !border-0 !bg-transparent !rounded-none",
     footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
-    headerTitle: "!text-[#1c2130] !font-semibold",
-    headerSubtitle: "!text-[#586071]",
-    socialButtonsBlockButtonText: "!text-[#1c2130]",
-    formFieldLabel: "!text-[#1c2130] !font-semibold",
-    footerActionLink: "!text-[#6f2232] !font-semibold",
-    footerActionText: "!text-[#586071]",
-    dividerText: "!text-[#586071]",
-    identityPreviewEditButton: "!text-[#6f2232]",
-    formFieldSuccessText: "!text-[#1f6b57]",
-    alertText: "!text-[#a8281f]",
+    headerTitle: "!font-semibold",
+    footerActionLink: "!text-[#e0502f] !font-semibold",
     logoBox: "justify-center",
     logoImage: "h-10 w-10",
-    socialButtonsBlockButton: "!border-[#b9b19b]",
-    formButtonPrimary: "!bg-[#6f2232] !text-[#f3ecdc] hover:!bg-[#561a27]",
-    formFieldInput: "!border-[#b9b19b]",
-    footerAction: "",
-    dividerLine: "!bg-[#d6cfbc]",
-    alert: "!border-[#a8281f]",
-    otpCodeFieldInput: "!border-[#b9b19b]",
-    formFieldRow: "",
-    main: "",
+    formButtonPrimary: "!rounded-full !bg-[#1c2038] hover:!bg-[#2b3052]",
   },
 };
 
 function AuthFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-6 bg-background px-4 py-8">
-      <Logo size={36} />
-      {children}
-      <p className="max-w-sm text-center text-xs text-muted-foreground">Your agents and run history are private to your account.</p>
+    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center gap-6 bg-background px-4 py-8">
+      <div className="glow-bg" aria-hidden="true" />
+      <div className="rise relative z-10"><Logo size={36} /></div>
+      <div className="rise relative z-10 w-full">{children}</div>
+      <p className="relative z-10 max-w-sm text-center text-xs text-muted-foreground">Your agents and run history are private to your account.</p>
     </div>
   );
 }
@@ -120,7 +106,7 @@ function ClerkQueryClientCacheInvalidator() {
 function HomeRedirect() {
   return (
     <>
-      <Show when="signed-in"><Redirect to="/dashboard" /></Show>
+      <Show when="signed-in"><Redirect to={hasDraft() ? "/agents/new" : "/dashboard"} /></Show>
       <Show when="signed-out"><Landing /></Show>
     </>
   );
@@ -158,7 +144,7 @@ function ClerkProviderWithRoutes() {
       signInUrl={`${basePath}/sign-in`}
       signUpUrl={`${basePath}/sign-up`}
       localization={{
-        signIn: { start: { title: "Return to your examinations", subtitle: "Sign in to AI Agent University" } },
+        signIn: { start: { title: "Welcome back", subtitle: "Sign in to AI Agent University" } },
         signUp: { start: { title: "Open your workspace", subtitle: "Create an AI Agent University account" } },
       }}
       routerPush={(to) => setLocation(stripBase(to))}

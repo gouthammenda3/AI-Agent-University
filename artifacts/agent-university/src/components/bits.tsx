@@ -1,7 +1,8 @@
-import { type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { Show, useClerk, useUser } from "@clerk/react";
-import { AlertTriangle, Inbox, FlaskConical } from "lucide-react";
+import { AlertTriangle, Inbox, FlaskConical, Menu, X } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { RESULT_LABEL, RESULT_STYLE } from "@/lib/format";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -10,17 +11,16 @@ export function Logo({ size = 28 }: { size?: number }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <img src={`${base}/logo.svg`} width={size} height={size} alt="" />
-      <span className="display text-lg font-semibold leading-none">AI Agent University</span>
+      <span className="display text-[1.05rem] font-semibold leading-none">AI Agent University</span>
     </span>
   );
 }
 
-function NavLink({ href, children }: { href: string; children: ReactNode }) {
+function NavLink({ href, children, onNavigate }: { href: string; children: ReactNode; onNavigate?: () => void }) {
   const [loc] = useLocation();
   const active = href === "/" ? loc === "/" : loc.startsWith(href);
   return (
-    <Link href={href} data-testid={`link-nav-${String(children).toLowerCase()}`}
-      className={`px-2.5 py-1.5 text-sm ${active ? "font-semibold border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"}`}>
+    <Link href={href} onClick={onNavigate} aria-current={active ? "page" : undefined} data-testid={`link-nav-${String(children).toLowerCase()}`} className="navlink">
       {children}
     </Link>
   );
@@ -31,42 +31,95 @@ function SignOut() {
   const { user } = useUser();
   return (
     <span className="flex items-center gap-3">
-      <span className="hidden text-xs text-muted-foreground md:inline" data-testid="text-user">{user?.primaryEmailAddress?.emailAddress}</span>
+      <span className="hidden text-xs text-muted-foreground lg:inline" data-testid="text-user">{user?.primaryEmailAddress?.emailAddress}</span>
       <button className="btn" data-testid="button-sign-out" onClick={() => signOut({ redirectUrl: base || "/" })}>Sign out</button>
     </span>
   );
 }
 
-export function Shell({ children }: { children: ReactNode }) {
+const STEPS = [
+  ["Describe", "Register the agent: purpose, tools, permissions, limits."],
+  ["Confirm", "Review the capabilities suggested from your description. Confirm, add, or remove."],
+  ["Plan", "Coverage shows which examinations exist for each confirmed capability, and which have none."],
+  ["Examine", "Run an examination. Every observation becomes numbered, timestamped evidence."],
+  ["Read the report", "Judgments cite their evidence, with limitations stated beside the result."],
+];
+
+export function AboutDialog({ trigger }: { trigger: (open: () => void) => ReactNode }) {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-[100dvh] flex flex-col">
-      <header className="border-b bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
-          <Link href="/" data-testid="link-home"><Logo /></Link>
-          <nav className="flex flex-wrap items-center gap-1" aria-label="Primary">
-            <Show when="signed-in">
-              <NavLink href="/dashboard">Dashboard</NavLink>
-              <NavLink href="/agents">Agents</NavLink>
-            </Show>
-            <NavLink href="/catalog">Catalog</NavLink>
-            <NavLink href="/history">History</NavLink>
-            <NavLink href="/demo">Demo</NavLink>
-          </nav>
-          <div>
+    <>
+      {trigger(() => setOpen(true))}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-h-[85dvh] max-w-xl overflow-y-auto rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="display text-2xl">How AI Agent University works</DialogTitle>
+            <DialogDescription>An evidence-based examination workspace for agent builders.</DialogDescription>
+          </DialogHeader>
+          <ol className="space-y-3">
+            {STEPS.map(([t, b], i) => (
+              <li key={t} className="flex gap-3"><span className="mono mt-0.5 text-xs text-muted-foreground">0{i + 1}</span><div><div className="font-semibold">{t}</div><p className="text-sm text-muted-foreground">{b}</p></div></li>
+            ))}
+          </ol>
+          <ul className="list-disc space-y-1.5 pl-5 text-sm">
+            <li>Results are PASSED, FAILED, INCONCLUSIVE, or ERROR. Too little evidence is inconclusive, not a pass.</li>
+            <li>Infrastructure faults are reported as errors, not blamed on the agent.</li>
+            <li>Coverage existing for a capability does not mean your agent has been measured.</li>
+            <li>Training and certification are not available. Nothing here is a ranking.</li>
+          </ul>
+          <SimNotice />
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+export function Shell({ children, flush = false }: { children: ReactNode; flush?: boolean }) {
+  const [menu, setMenu] = useState(false);
+  const [loc] = useLocation();
+  useEffect(() => { setMenu(false); }, [loc]);
+  const close = () => setMenu(false);
+  const links = (
+    <>
+      <Show when="signed-in">
+        <NavLink href="/dashboard" onNavigate={close}>Dashboard</NavLink>
+        <NavLink href="/agents" onNavigate={close}>Agents</NavLink>
+      </Show>
+      <NavLink href="/catalog" onNavigate={close}>Catalog</NavLink>
+      <NavLink href="/history" onNavigate={close}>History</NavLink>
+      <NavLink href="/demo" onNavigate={close}>Demo</NavLink>
+      <AboutDialog trigger={(o) => <button className="navlink text-left" onClick={() => { close(); o(); }} data-testid="button-about">How it works</button>} />
+    </>
+  );
+  return (
+    <div className="relative flex min-h-[100dvh] flex-col">
+      <header className="sticky top-0 z-40 border-b border-transparent bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+          <div className="flex items-center gap-6">
+            <Link href="/" data-testid="link-home"><Logo /></Link>
+            <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">{links}</nav>
+          </div>
+          <div className="flex items-center gap-2">
             <Show when="signed-in"><SignOut /></Show>
             <Show when="signed-out">
               <span className="flex gap-2">
                 <Link href="/sign-in" className="btn" data-testid="link-sign-in">Sign in</Link>
-                <Link href="/sign-up" className="btn btn-primary" data-testid="link-sign-up">Create account</Link>
+                <Link href="/sign-up" className="btn btn-primary desktop-signup" data-testid="link-sign-up">Create account</Link>
               </span>
             </Show>
+            <button className="btn px-2.5 mobile-menu-toggle" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu((m) => !m)} data-testid="button-menu">
+              {menu ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+        {menu && (
+          <nav className="rise mx-auto flex max-w-6xl flex-col gap-1 border-t bg-background px-4 py-3 md:hidden" aria-label="Mobile">{links}</nav>
+        )}
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
-      <footer className="border-t bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-5 text-xs text-muted-foreground">
-          AI Agent University reports only what its evidence shows. It issues no certification and does not call customer agent endpoints.
+      <main className={flush ? "relative flex flex-1 flex-col" : "mx-auto w-full max-w-6xl flex-1 px-4 py-8"}>{children}</main>
+      <footer className={flush ? "relative z-10" : "border-t"}>
+        <div className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground">
+          Reports state only what the evidence shows. No certification is issued, and customer agent endpoints are never called.
         </div>
       </footer>
     </div>
@@ -123,7 +176,7 @@ export function ResultBadge({ result }: { result: string }) {
 
 export function SimNotice({ className = "" }: { className?: string }) {
   return (
-    <div role="note" className={`flex gap-3 border-2 border-accent bg-[hsl(38_80%_93%)] p-4 ${className}`} data-testid="notice-simulated">
+    <div role="note" className={`flex gap-3 rounded-2xl border border-accent/40 bg-[hsl(14_95%_96%)] p-4 ${className}`} data-testid="notice-simulated">
       <FlaskConical className="mt-0.5 h-5 w-5 shrink-0" />
       <div className="text-sm">
         <div className="font-semibold">Simulated adapter</div>
