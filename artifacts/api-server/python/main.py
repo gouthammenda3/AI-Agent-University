@@ -9,6 +9,8 @@ from . import storage, responses
 from .catalog import CAPABILITIES, CATALOG, EXAM, make_coverage
 from .contracts import AgentInput, CapabilitySelection, RunInput, DemoInput
 from .runner import run_examination
+from . import discovery_routes
+from .discovery import DiscoveryInput
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -116,6 +118,23 @@ def confirm_capabilities(id: str, data: CapabilitySelection, user=Depends(owner)
 def plan(id: str, user=Depends(owner)):
     with storage.pool.connection() as conn:
         return storage.get_plan(conn, user, uuid(id))
+
+
+@app.get("/api/agents/{id}/discovery")
+def discovery_profile(id: str, user=Depends(owner)):
+    with storage.pool.connection() as conn:
+        return discovery_routes.read(conn, user, uuid(id))
+
+
+@app.post("/api/agents/{id}/discovery")
+def discover_agent(id: str, data: DiscoveryInput, user=Depends(owner)):
+    return discovery_routes.save(user, uuid(id), data)
+
+
+@app.delete("/api/agents/{id}/discovery")
+def disconnect_agent(id: str, user=Depends(owner)):
+    with storage.pool.connection() as conn:
+        return discovery_routes.disconnect(conn, user, uuid(id))
 
 
 @app.get("/api/runs", response_model=list[responses.Run])

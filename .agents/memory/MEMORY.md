@@ -1,1 +1,2 @@
 - [Product-first experience](product-first-experience.md) — landing should expose the core product immediately, with minimal copy and polished UI.
+- [Agent evaluation stages](agent-evaluation-model.md) — combine developer descriptions with discovery before testing; keep metadata separate from behavioral evidence.

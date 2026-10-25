@@ -17,9 +17,9 @@ export default function AgentNew() {
     <Shell>
       <PageHead eyebrow="Onboarding" title="Register an agent" />
       {draft && <div className="panel mb-4 border-accent/40 p-3 text-sm" data-testid="status-draft">Your description from the home page is filled in below. Add the rest, then save.</div>}
-      <p className="mb-6 max-w-2xl text-sm text-muted-foreground">Tell us what your agent is for. Nothing here is verified. After saving, the system suggests capabilities from your description and you decide which ones to confirm.</p>
+      <p className="mb-6 max-w-2xl text-sm text-muted-foreground">Tell us what your agent is for. Nothing here is verified. After saving, you connect and discover read-only metadata about the agent, then confirm capabilities.</p>
       {m.isError && <div role="alert" className="panel mb-4 border-destructive/50 p-3 text-sm text-destructive" data-testid="status-error">{errMsg(m.error)}</div>}
-      <AgentForm initial={initial} pending={m.isPending} submitLabel="Save and review capabilities"
+      <AgentForm initial={initial} pending={m.isPending} submitLabel="Save and connect"
         onSubmit={(data) => m.mutate({ data }, { onSuccess: (a) => {
           clearDraft();
           qc.invalidateQueries({ queryKey: getListAgentsQueryKey() });

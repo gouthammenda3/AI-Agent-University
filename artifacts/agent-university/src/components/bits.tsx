@@ -212,7 +212,7 @@ export function Shell({ children, flush = false }: { children: ReactNode; flush?
       <main className={flush ? "relative flex flex-1 flex-col" : "mx-auto w-full max-w-6xl flex-1 px-4 py-8"}>{children}</main>
       <footer className={flush ? "relative z-10" : "border-t"}>
         <div className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground">
-          Reports state only what the evidence shows. No certification is issued, and customer agent endpoints are never called.
+          Reports state only what the evidence shows. No certification is issued. Agent tools and tasks are never run, and no credentials are requested.
         </div>
       </footer>
     </div>

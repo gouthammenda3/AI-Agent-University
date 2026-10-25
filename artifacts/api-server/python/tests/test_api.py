@@ -111,3 +111,51 @@ def test_no_industry_requirement_and_owner_is_server_derived(client, user):
         "name": "Agent", "description": "Description", "purpose": "Purpose",
         "framework": "Anything", "capabilities": [], "ownerId": "attacker"})
     assert result.status_code == 422
+
+
+def test_discovery_persistence_review_and_disconnect(client, user):
+    a = register(client, user)
+    path = f"/api/agents/{a['id']}/discovery"
+    assert client.get(path, headers=user).json()["connected"] is False
+    manifest = {
+        "schemaVersion": "1.0", "name": a["name"], "framework": "Custom",
+        "capabilities": ["reasoning"], "tools": [
+            {"name": "calendar_lookup", "description": "Check calendar availability", "parameters": ["date"]}
+        ], "inputs": ["text"], "outputs": ["JSON"],
+    }
+    result = client.post(path, headers=user, json={"method": "sdk", "manifest": manifest})
+    assert result.status_code == 200, result.text
+    report = result.json()
+    assert report["connected"] is True and report["stale"] is False
+    assert "reasoning" in report["additionalCapabilities"]
+    reloaded = client.get(path, headers=user).json()
+    assert reloaded["manifest"]["tools"][0]["name"] == "calendar_lookup"
+    updated = client.get(f"/api/agents/{a['id']}", headers=user).json()
+    candidate = next(c for c in updated["capabilityProfile"] if c["id"] == "reasoning")
+    assert candidate["confirmed"] is False
+    assert candidate["provenance"] == "system_inferred"
+    # Editing the developer profile preserves discovery and marks it stale.
+    edited = client.put(f"/api/agents/{a['id']}", headers=user, json={
+        "name": a["name"], "description": "Updated description", "purpose": "Schedule meetings",
+        "framework": "Custom framework", "capabilities": ["scheduling"]})
+    assert edited.status_code == 200
+    assert client.get(path, headers=user).json()["stale"] is True
+    # A failed replacement does not erase the prior report.
+    bad = client.post(path, headers=user, json={"method": "sdk", "manifest": {"schemaVersion": "wrong"}})
+    assert bad.status_code == 422
+    assert client.get(path, headers=user).json()["connected"] is True
+    detached = client.delete(path, headers=user)
+    assert detached.status_code == 200 and detached.json()["connected"] is False
+    assert client.get(f"/api/agents/{a['id']}", headers=user).json()["description"] == "Updated description"
+
+
+def test_discovery_owner_and_network_boundary(client, user):
+    a = register(client, user)
+    path = f"/api/agents/{a['id']}/discovery"
+    for method in ("get", "post", "delete"):
+        kwargs = {"json": {"method": "https", "sourceUrl": "https://127.0.0.1/"}} if method == "post" else {}
+        assert getattr(client, method)(path, headers={"x-aau-user": "synthetic-other-owner"}, **kwargs).status_code == 404
+        assert getattr(client, method)(path, **kwargs).status_code == 401
+    denied = client.post(path, headers=user, json={"method": "https", "sourceUrl": "https://127.0.0.1/"})
+    assert denied.status_code == 422
+    assert client.get(path, headers=user).json()["connected"] is False

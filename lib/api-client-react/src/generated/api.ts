@@ -31,6 +31,8 @@ import type {
   CapabilitySelection,
   Dashboard,
   DemoInput,
+  DiscoveryInput,
+  DiscoveryReport,
   Examination,
   HealthStatus,
   Plan,
@@ -881,6 +883,252 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getConfirmCapabilitiesMutationOptions(options), queryClient);
+    }
+
+export const getGetAgentDiscoveryUrl = (id: string,) => {
+
+
+
+
+  return `/api/agents/${id}/discovery`
+}
+
+export const getAgentDiscovery = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<DiscoveryReport> => {
+
+  return customFetch<DiscoveryReport>(getGetAgentDiscoveryUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAgentDiscoveryQueryKey = (id: string,) => {
+    return [
+    `/api/agents/${id}/discovery`
+    ] as const;
+    }
+
+
+export const getGetAgentDiscoveryQueryOptions = <TData = Awaited<ReturnType<typeof getAgentDiscovery>>, TError = ErrorType<unknown>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentDiscovery>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAgentDiscoveryQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAgentDiscovery>>> = ({ signal }) => getAgentDiscovery(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAgentDiscovery>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAgentDiscoveryQueryResult = NonNullable<Awaited<ReturnType<typeof getAgentDiscovery>>>
+export type GetAgentDiscoveryQueryError = ErrorType<unknown>
+
+
+export function useGetAgentDiscovery<TData = Awaited<ReturnType<typeof getAgentDiscovery>>, TError = ErrorType<unknown>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentDiscovery>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAgentDiscovery>>,
+          TError,
+          Awaited<ReturnType<typeof getAgentDiscovery>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAgentDiscovery<TData = Awaited<ReturnType<typeof getAgentDiscovery>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentDiscovery>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAgentDiscovery>>,
+          TError,
+          Awaited<ReturnType<typeof getAgentDiscovery>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAgentDiscovery<TData = Awaited<ReturnType<typeof getAgentDiscovery>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentDiscovery>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useGetAgentDiscovery<TData = Awaited<ReturnType<typeof getAgentDiscovery>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAgentDiscovery>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAgentDiscoveryQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDiscoverAgentUrl = (id: string,) => {
+
+
+
+
+  return `/api/agents/${id}/discovery`
+}
+
+export const discoverAgent = async (id: string,
+    discoveryInput: DiscoveryInput, options?: Parameters<typeof customFetch>[1]): Promise<DiscoveryReport> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<DiscoveryReport>(getDiscoverAgentUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(discoveryInput)
+  }
+);}
+
+
+
+
+
+export const getDiscoverAgentMutationKey = () => ['discoverAgent'] as const;
+
+export const getDiscoverAgentMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof discoverAgent>>, TError,DiscoverAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof discoverAgent>>, TError,DiscoverAgentMutationVariables, TContext> => {
+
+const mutationKey = getDiscoverAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof discoverAgent>>, DiscoverAgentMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  discoverAgent(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DiscoverAgentMutationResult = NonNullable<Awaited<ReturnType<typeof discoverAgent>>>
+    export type DiscoverAgentMutationBody = BodyType<DiscoveryInput>
+    export type DiscoverAgentMutationError = ErrorType<unknown>
+    export type DiscoverAgentMutationVariables = {id: string;data: BodyType<DiscoveryInput>}
+
+    export const useDiscoverAgent = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof discoverAgent>>, TError,DiscoverAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof discoverAgent>>,
+        TError,
+        DiscoverAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDiscoverAgentMutationOptions(options), queryClient);
+    }
+
+export const getDisconnectAgentUrl = (id: string,) => {
+
+
+
+
+  return `/api/agents/${id}/discovery`
+}
+
+export const disconnectAgent = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<DiscoveryReport> => {
+
+  return customFetch<DiscoveryReport>(getDisconnectAgentUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDisconnectAgentMutationKey = () => ['disconnectAgent'] as const;
+
+export const getDisconnectAgentMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disconnectAgent>>, TError,DisconnectAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof disconnectAgent>>, TError,DisconnectAgentMutationVariables, TContext> => {
+
+const mutationKey = getDisconnectAgentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof disconnectAgent>>, DisconnectAgentMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  disconnectAgent(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DisconnectAgentMutationResult = NonNullable<Awaited<ReturnType<typeof disconnectAgent>>>
+
+    export type DisconnectAgentMutationError = ErrorType<unknown>
+    export type DisconnectAgentMutationVariables = {id: string}
+
+    export const useDisconnectAgent = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disconnectAgent>>, TError,DisconnectAgentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof disconnectAgent>>,
+        TError,
+        DisconnectAgentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDisconnectAgentMutationOptions(options), queryClient);
     }
 
 export const getGetExaminationPlanUrl = (id: string,) => {

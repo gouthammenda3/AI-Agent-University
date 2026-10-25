@@ -69,7 +69,7 @@ app.use("/api", (req, res) => {
       return;
     }
   }
-  if (req.method === "POST" && (route === "/api/demo/runs" || route === "/api/runs")) {
+  if (req.method === "POST" && (route === "/api/demo/runs" || route === "/api/runs" || (route.startsWith("/api/agents/") && route.endsWith("/discovery")))) {
     const key = String(userId || req.headers["x-forwarded-for"] || req.socket.remoteAddress);
     const current = Date.now();
     if (demoRequests.size > 10000) {

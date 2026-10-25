@@ -1,6 +1,6 @@
 """Response validation at the backend boundary."""
 from typing import Any, Literal
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from .contracts import AgentInput
 
 Result = Literal["PASSED", "FAILED", "INCONCLUSIVE", "ERROR"]
@@ -22,6 +22,9 @@ class AgentCapability(BaseModel):
 
 
 class Agent(AgentInput):
+    # Discovery is stored with the revision but exposed only by its dedicated API.
+    # Keep AgentInput strict; filter internal fields only when serializing responses.
+    model_config = ConfigDict(extra="ignore")
     id: str
     createdAt: str
     updatedAt: str

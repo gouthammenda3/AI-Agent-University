@@ -47,7 +47,7 @@ export function Security() {
         <article className="info-card" data-testid="card-security-credentials">
           <span className="info-icon info-icon-amber"><Check className="h-5 w-5" /></span>
           <h2>No agent credentials</h2>
-          <p>This version does not ask for agent API keys, run uploaded code, or invoke customer-agent endpoints.</p>
+          <p>This version does not ask for agent API keys or credentials, run uploaded code, or run agent tools or tasks. It supports read-only metadata discovery: a public HTTPS JSON manifest, or a file produced by the SDK.</p>
         </article>
       </div>
 
@@ -95,6 +95,7 @@ export function HowItWorks() {
   usePageTitle("How it works");
   const steps = [
     ["Describe your agent", "Register its purpose, tasks, tools, permissions and limits."],
+    ["Connect and discover", "Read a public HTTPS capability manifest or import an SDK metadata report. Compare advertised interfaces with your description and prepare a profile for test design."],
     ["Review capability suggestions", "The app suggests capabilities from the profile. You can confirm, add, or remove them."],
     ["Check examination coverage", "See which confirmed capabilities have an available examination—and which have not been assessed."],
     ["Run an examination", "An examination uses a defined scenario and records the demonstration agent's actions and tool results."],

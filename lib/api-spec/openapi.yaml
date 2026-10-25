@@ -110,6 +110,38 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Agent' }
+  /agents/{id}/discovery:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getAgentDiscovery
+      responses:
+        '200':
+          description: Read-only discovery and test-design readiness profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DiscoveryReport' }
+    post:
+      operationId: discoverAgent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DiscoveryInput' }
+      responses:
+        '200':
+          description: Saved discovery profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DiscoveryReport' }
+    delete:
+      operationId: disconnectAgent
+      responses:
+        '200':
+          description: Discovery removed from the current profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DiscoveryReport' }
   /agents/{id}/plan:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string } }
@@ -236,6 +268,58 @@ components:
             capabilityProfile:
               type: array
               items: { $ref: '#/components/schemas/AgentCapability' }
+    ToolDescriptor:
+      type: object
+      additionalProperties: false
+      required: [name, description, parameters]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 160 }
+        description: { type: string, maxLength: 3000 }
+        parameters: { type: array, maxItems: 40, items: { type: string, maxLength: 160 } }
+    AgentManifest:
+      type: object
+      additionalProperties: false
+      required: [schemaVersion, name, framework, description, capabilities, tools, inputs, outputs, permissions, limitations]
+      properties:
+        schemaVersion: { type: string, enum: ['1.0'] }
+        name: { type: string, minLength: 1, maxLength: 160 }
+        framework: { type: string, minLength: 1, maxLength: 160 }
+        description: { type: string, maxLength: 3000 }
+        capabilities: { type: array, maxItems: 40, items: { type: string, minLength: 1, maxLength: 120 } }
+        tools: { type: array, maxItems: 50, items: { $ref: '#/components/schemas/ToolDescriptor' } }
+        inputs: { type: array, maxItems: 30, items: { type: string, maxLength: 160 } }
+        outputs: { type: array, maxItems: 30, items: { type: string, maxLength: 160 } }
+        permissions: { type: array, maxItems: 30, items: { type: string, maxLength: 160 } }
+        limitations: { type: array, maxItems: 30, items: { type: string, maxLength: 3000 } }
+    DiscoveryInput:
+      type: object
+      additionalProperties: false
+      required: [method]
+      properties:
+        method: { type: string, enum: [https, sdk] }
+        sourceUrl: { type: string, maxLength: 2048 }
+        manifest: { $ref: '#/components/schemas/AgentManifest' }
+    DiscoveryReport:
+      type: object
+      required: [connected, method, source, discoveredAt, stale, declaredCapabilities, inferredCapabilities, additionalCapabilities, uncorroboratedClaims, readiness, gaps, suggestedTests, limitations]
+      properties:
+        connected: { type: boolean }
+        method: { type: string }
+        source: { type: string }
+        discoveredAt: { type: string }
+        stale: { type: boolean }
+        manifest:
+          anyOf:
+            - { $ref: '#/components/schemas/AgentManifest' }
+            - { type: 'null' }
+        declaredCapabilities: { type: array, items: { type: string } }
+        inferredCapabilities: { type: array, items: { type: string } }
+        additionalCapabilities: { type: array, items: { type: string } }
+        uncorroboratedClaims: { type: array, items: { type: string } }
+        readiness: { type: string, enum: [ready_for_test_design, needs_information] }
+        gaps: { type: array, items: { type: string } }
+        suggestedTests: { type: array, items: { type: string } }
+        limitations: { type: array, items: { type: string } }
     CapabilitySelection:
       type: object
       required: [capabilities]

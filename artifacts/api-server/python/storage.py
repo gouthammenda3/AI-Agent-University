@@ -41,6 +41,8 @@ def save_agent(conn, owner, data, existing=None):
               "createdAt": existing["createdAt"] if existing else now(),
               "updatedAt": now(), "capabilityProfile": profile(data)}
     record["capabilities"] = list(dict.fromkeys(canonical(c) for c in data["capabilities"]))
+    if existing and existing.get("discovery"):
+        record["discovery"] = existing["discovery"]
     if existing:
         conn.execute(
             "UPDATE aau_agents SET revision=%s,profile=%s,updated_at=now() WHERE id=%s AND owner_id=%s",

@@ -8,11 +8,12 @@ import {
 } from "@workspace/api-client-react";
 import { Plus, Trash2 } from "lucide-react";
 import { Shell, PageHead, Skeleton, ErrorBox, Empty, SimNotice, ResultBadge, List } from "@/components/bits";
+import { AgentDiscovery } from "@/components/agent-discovery";
 import { AgentForm } from "@/components/agent-form";
 import { AVAIL_LABEL, BEHAVIORS, PROV_LABEL, errMsg, fmtDate } from "@/lib/format";
 
-type Tab = "capabilities" | "plan" | "run" | "profile";
-const TABS: [Tab, string][] = [["capabilities", "Capability review"], ["plan", "Coverage and plan"], ["run", "Run setup"], ["profile", "Profile and edit"]];
+type Tab = "discover" | "capabilities" | "plan" | "run" | "profile";
+const TABS: [Tab, string][] = [["discover", "Connect and discover"], ["capabilities", "Capability review"], ["plan", "Coverage and plan"], ["run", "Run setup"], ["profile", "Profile and edit"]];
 
 function toInput(a: Agent): AgentInput {
   const { id: _i, createdAt: _c, updatedAt: _u, revision: _r, capabilityProfile: _p, ...rest } = a;
@@ -205,7 +206,7 @@ export default function AgentDetail() {
   const q = useGetAgent(id, { query: { enabled: !!id, queryKey: getGetAgentQueryKey(id) } });
   const update = useUpdateAgent();
   const inv = useInvalidate(id);
-  const [tab, setTab] = useState<Tab>("capabilities");
+  const [tab, setTab] = useState<Tab>("discover");
   const [saved, setSaved] = useState("");
   const a = q.data;
   return (
@@ -225,6 +226,7 @@ export default function AgentDetail() {
                 className={`px-3 py-2 text-sm ${tab === k ? "border-b-2 border-primary font-semibold" : "text-muted-foreground"}`}>{l}</button>
             ))}
           </div>
+          {tab === "discover" && <AgentDiscovery agent={a} />}
           {tab === "capabilities" && <CapabilityReview agent={a} />}
           {tab === "plan" && <PlanView id={a.id} />}
           {tab === "run" && <RunSetup agent={a} />}

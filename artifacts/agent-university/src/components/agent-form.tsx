@@ -29,7 +29,7 @@ const SECTIONS: { title: string; blurb: string; fields: F[] }[] = [
     { key: "inputs", label: "Inputs", area: true, max: 2000 },
     { key: "outputs", label: "Outputs", area: true, max: 2000 },
   ] },
-  { title: "Connection", blurb: "Described for planning only. AI Agent University never calls your endpoint.", fields: [
+  { title: "Connection", blurb: "Described for planning. After saving, use the Connect and discover tab to share read-only metadata (a public manifest URL or SDK file). Agent tools and tasks are never run.", fields: [
     { key: "connectionMethod", label: "Connection method", hint: "For example HTTP API, CLI, library call.", max: 120 },
     { key: "interfaces", label: "Interfaces", area: true, max: 2000 },
     { key: "authMechanism", label: "Authentication mechanism", hint: "Name the mechanism only. Do not enter secrets.", max: 120 },

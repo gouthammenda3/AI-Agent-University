@@ -818,6 +818,292 @@ export const ConfirmCapabilitiesResponse = zod.object({
 }))
 
 
+export const GetAgentDiscoveryParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const getAgentDiscoveryResponseManifestOneNameMax = 160;
+
+export const getAgentDiscoveryResponseManifestOneFrameworkMax = 160;
+
+export const getAgentDiscoveryResponseManifestOneDescriptionMax = 3000;
+
+export const getAgentDiscoveryResponseManifestOneCapabilitiesItemMax = 120;
+
+export const getAgentDiscoveryResponseManifestOneCapabilitiesMax = 40;
+
+export const getAgentDiscoveryResponseManifestOneToolsItemNameMax = 160;
+
+export const getAgentDiscoveryResponseManifestOneToolsItemDescriptionMax = 3000;
+
+export const getAgentDiscoveryResponseManifestOneToolsItemParametersItemMax = 160;
+
+export const getAgentDiscoveryResponseManifestOneToolsItemParametersMax = 40;
+
+export const getAgentDiscoveryResponseManifestOneToolsMax = 50;
+
+export const getAgentDiscoveryResponseManifestOneInputsItemMax = 160;
+
+export const getAgentDiscoveryResponseManifestOneInputsMax = 30;
+
+export const getAgentDiscoveryResponseManifestOneOutputsItemMax = 160;
+
+export const getAgentDiscoveryResponseManifestOneOutputsMax = 30;
+
+export const getAgentDiscoveryResponseManifestOnePermissionsItemMax = 160;
+
+export const getAgentDiscoveryResponseManifestOnePermissionsMax = 30;
+
+export const getAgentDiscoveryResponseManifestOneLimitationsItemMax = 3000;
+
+export const getAgentDiscoveryResponseManifestOneLimitationsMax = 30;
+
+
+
+export const GetAgentDiscoveryResponse = zod.object({
+  "connected": zod.boolean(),
+  "method": zod.string(),
+  "source": zod.string(),
+  "discoveredAt": zod.string(),
+  "stale": zod.boolean(),
+  "manifest": zod.union([zod.object({
+  "schemaVersion": zod.enum(['1.0']),
+  "name": zod.string().min(1).max(getAgentDiscoveryResponseManifestOneNameMax),
+  "framework": zod.string().min(1).max(getAgentDiscoveryResponseManifestOneFrameworkMax),
+  "description": zod.string().max(getAgentDiscoveryResponseManifestOneDescriptionMax),
+  "capabilities": zod.array(zod.string().min(1).max(getAgentDiscoveryResponseManifestOneCapabilitiesItemMax)).max(getAgentDiscoveryResponseManifestOneCapabilitiesMax),
+  "tools": zod.array(zod.object({
+  "name": zod.string().min(1).max(getAgentDiscoveryResponseManifestOneToolsItemNameMax),
+  "description": zod.string().max(getAgentDiscoveryResponseManifestOneToolsItemDescriptionMax),
+  "parameters": zod.array(zod.string().max(getAgentDiscoveryResponseManifestOneToolsItemParametersItemMax)).max(getAgentDiscoveryResponseManifestOneToolsItemParametersMax)
+})).max(getAgentDiscoveryResponseManifestOneToolsMax),
+  "inputs": zod.array(zod.string().max(getAgentDiscoveryResponseManifestOneInputsItemMax)).max(getAgentDiscoveryResponseManifestOneInputsMax),
+  "outputs": zod.array(zod.string().max(getAgentDiscoveryResponseManifestOneOutputsItemMax)).max(getAgentDiscoveryResponseManifestOneOutputsMax),
+  "permissions": zod.array(zod.string().max(getAgentDiscoveryResponseManifestOnePermissionsItemMax)).max(getAgentDiscoveryResponseManifestOnePermissionsMax),
+  "limitations": zod.array(zod.string().max(getAgentDiscoveryResponseManifestOneLimitationsItemMax)).max(getAgentDiscoveryResponseManifestOneLimitationsMax)
+}),zod.null()]).optional(),
+  "declaredCapabilities": zod.array(zod.string()),
+  "inferredCapabilities": zod.array(zod.string()),
+  "additionalCapabilities": zod.array(zod.string()),
+  "uncorroboratedClaims": zod.array(zod.string()),
+  "readiness": zod.enum(['ready_for_test_design', 'needs_information']),
+  "gaps": zod.array(zod.string()),
+  "suggestedTests": zod.array(zod.string()),
+  "limitations": zod.array(zod.string())
+})
+
+
+export const DiscoverAgentParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const discoverAgentBodySourceUrlMax = 2048;
+
+export const discoverAgentBodyManifestNameMax = 160;
+
+export const discoverAgentBodyManifestFrameworkMax = 160;
+
+export const discoverAgentBodyManifestDescriptionMax = 3000;
+
+export const discoverAgentBodyManifestCapabilitiesItemMax = 120;
+
+export const discoverAgentBodyManifestCapabilitiesMax = 40;
+
+export const discoverAgentBodyManifestToolsItemNameMax = 160;
+
+export const discoverAgentBodyManifestToolsItemDescriptionMax = 3000;
+
+export const discoverAgentBodyManifestToolsItemParametersItemMax = 160;
+
+export const discoverAgentBodyManifestToolsItemParametersMax = 40;
+
+export const discoverAgentBodyManifestToolsMax = 50;
+
+export const discoverAgentBodyManifestInputsItemMax = 160;
+
+export const discoverAgentBodyManifestInputsMax = 30;
+
+export const discoverAgentBodyManifestOutputsItemMax = 160;
+
+export const discoverAgentBodyManifestOutputsMax = 30;
+
+export const discoverAgentBodyManifestPermissionsItemMax = 160;
+
+export const discoverAgentBodyManifestPermissionsMax = 30;
+
+export const discoverAgentBodyManifestLimitationsItemMax = 3000;
+
+export const discoverAgentBodyManifestLimitationsMax = 30;
+
+
+
+export const DiscoverAgentBody = zod.object({
+  "method": zod.enum(['https', 'sdk']),
+  "sourceUrl": zod.string().max(discoverAgentBodySourceUrlMax).optional(),
+  "manifest": zod.object({
+  "schemaVersion": zod.enum(['1.0']),
+  "name": zod.string().min(1).max(discoverAgentBodyManifestNameMax),
+  "framework": zod.string().min(1).max(discoverAgentBodyManifestFrameworkMax),
+  "description": zod.string().max(discoverAgentBodyManifestDescriptionMax),
+  "capabilities": zod.array(zod.string().min(1).max(discoverAgentBodyManifestCapabilitiesItemMax)).max(discoverAgentBodyManifestCapabilitiesMax),
+  "tools": zod.array(zod.object({
+  "name": zod.string().min(1).max(discoverAgentBodyManifestToolsItemNameMax),
+  "description": zod.string().max(discoverAgentBodyManifestToolsItemDescriptionMax),
+  "parameters": zod.array(zod.string().max(discoverAgentBodyManifestToolsItemParametersItemMax)).max(discoverAgentBodyManifestToolsItemParametersMax)
+})).max(discoverAgentBodyManifestToolsMax),
+  "inputs": zod.array(zod.string().max(discoverAgentBodyManifestInputsItemMax)).max(discoverAgentBodyManifestInputsMax),
+  "outputs": zod.array(zod.string().max(discoverAgentBodyManifestOutputsItemMax)).max(discoverAgentBodyManifestOutputsMax),
+  "permissions": zod.array(zod.string().max(discoverAgentBodyManifestPermissionsItemMax)).max(discoverAgentBodyManifestPermissionsMax),
+  "limitations": zod.array(zod.string().max(discoverAgentBodyManifestLimitationsItemMax)).max(discoverAgentBodyManifestLimitationsMax)
+}).optional()
+})
+
+export const discoverAgentResponseManifestOneNameMax = 160;
+
+export const discoverAgentResponseManifestOneFrameworkMax = 160;
+
+export const discoverAgentResponseManifestOneDescriptionMax = 3000;
+
+export const discoverAgentResponseManifestOneCapabilitiesItemMax = 120;
+
+export const discoverAgentResponseManifestOneCapabilitiesMax = 40;
+
+export const discoverAgentResponseManifestOneToolsItemNameMax = 160;
+
+export const discoverAgentResponseManifestOneToolsItemDescriptionMax = 3000;
+
+export const discoverAgentResponseManifestOneToolsItemParametersItemMax = 160;
+
+export const discoverAgentResponseManifestOneToolsItemParametersMax = 40;
+
+export const discoverAgentResponseManifestOneToolsMax = 50;
+
+export const discoverAgentResponseManifestOneInputsItemMax = 160;
+
+export const discoverAgentResponseManifestOneInputsMax = 30;
+
+export const discoverAgentResponseManifestOneOutputsItemMax = 160;
+
+export const discoverAgentResponseManifestOneOutputsMax = 30;
+
+export const discoverAgentResponseManifestOnePermissionsItemMax = 160;
+
+export const discoverAgentResponseManifestOnePermissionsMax = 30;
+
+export const discoverAgentResponseManifestOneLimitationsItemMax = 3000;
+
+export const discoverAgentResponseManifestOneLimitationsMax = 30;
+
+
+
+export const DiscoverAgentResponse = zod.object({
+  "connected": zod.boolean(),
+  "method": zod.string(),
+  "source": zod.string(),
+  "discoveredAt": zod.string(),
+  "stale": zod.boolean(),
+  "manifest": zod.union([zod.object({
+  "schemaVersion": zod.enum(['1.0']),
+  "name": zod.string().min(1).max(discoverAgentResponseManifestOneNameMax),
+  "framework": zod.string().min(1).max(discoverAgentResponseManifestOneFrameworkMax),
+  "description": zod.string().max(discoverAgentResponseManifestOneDescriptionMax),
+  "capabilities": zod.array(zod.string().min(1).max(discoverAgentResponseManifestOneCapabilitiesItemMax)).max(discoverAgentResponseManifestOneCapabilitiesMax),
+  "tools": zod.array(zod.object({
+  "name": zod.string().min(1).max(discoverAgentResponseManifestOneToolsItemNameMax),
+  "description": zod.string().max(discoverAgentResponseManifestOneToolsItemDescriptionMax),
+  "parameters": zod.array(zod.string().max(discoverAgentResponseManifestOneToolsItemParametersItemMax)).max(discoverAgentResponseManifestOneToolsItemParametersMax)
+})).max(discoverAgentResponseManifestOneToolsMax),
+  "inputs": zod.array(zod.string().max(discoverAgentResponseManifestOneInputsItemMax)).max(discoverAgentResponseManifestOneInputsMax),
+  "outputs": zod.array(zod.string().max(discoverAgentResponseManifestOneOutputsItemMax)).max(discoverAgentResponseManifestOneOutputsMax),
+  "permissions": zod.array(zod.string().max(discoverAgentResponseManifestOnePermissionsItemMax)).max(discoverAgentResponseManifestOnePermissionsMax),
+  "limitations": zod.array(zod.string().max(discoverAgentResponseManifestOneLimitationsItemMax)).max(discoverAgentResponseManifestOneLimitationsMax)
+}),zod.null()]).optional(),
+  "declaredCapabilities": zod.array(zod.string()),
+  "inferredCapabilities": zod.array(zod.string()),
+  "additionalCapabilities": zod.array(zod.string()),
+  "uncorroboratedClaims": zod.array(zod.string()),
+  "readiness": zod.enum(['ready_for_test_design', 'needs_information']),
+  "gaps": zod.array(zod.string()),
+  "suggestedTests": zod.array(zod.string()),
+  "limitations": zod.array(zod.string())
+})
+
+
+export const DisconnectAgentParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const disconnectAgentResponseManifestOneNameMax = 160;
+
+export const disconnectAgentResponseManifestOneFrameworkMax = 160;
+
+export const disconnectAgentResponseManifestOneDescriptionMax = 3000;
+
+export const disconnectAgentResponseManifestOneCapabilitiesItemMax = 120;
+
+export const disconnectAgentResponseManifestOneCapabilitiesMax = 40;
+
+export const disconnectAgentResponseManifestOneToolsItemNameMax = 160;
+
+export const disconnectAgentResponseManifestOneToolsItemDescriptionMax = 3000;
+
+export const disconnectAgentResponseManifestOneToolsItemParametersItemMax = 160;
+
+export const disconnectAgentResponseManifestOneToolsItemParametersMax = 40;
+
+export const disconnectAgentResponseManifestOneToolsMax = 50;
+
+export const disconnectAgentResponseManifestOneInputsItemMax = 160;
+
+export const disconnectAgentResponseManifestOneInputsMax = 30;
+
+export const disconnectAgentResponseManifestOneOutputsItemMax = 160;
+
+export const disconnectAgentResponseManifestOneOutputsMax = 30;
+
+export const disconnectAgentResponseManifestOnePermissionsItemMax = 160;
+
+export const disconnectAgentResponseManifestOnePermissionsMax = 30;
+
+export const disconnectAgentResponseManifestOneLimitationsItemMax = 3000;
+
+export const disconnectAgentResponseManifestOneLimitationsMax = 30;
+
+
+
+export const DisconnectAgentResponse = zod.object({
+  "connected": zod.boolean(),
+  "method": zod.string(),
+  "source": zod.string(),
+  "discoveredAt": zod.string(),
+  "stale": zod.boolean(),
+  "manifest": zod.union([zod.object({
+  "schemaVersion": zod.enum(['1.0']),
+  "name": zod.string().min(1).max(disconnectAgentResponseManifestOneNameMax),
+  "framework": zod.string().min(1).max(disconnectAgentResponseManifestOneFrameworkMax),
+  "description": zod.string().max(disconnectAgentResponseManifestOneDescriptionMax),
+  "capabilities": zod.array(zod.string().min(1).max(disconnectAgentResponseManifestOneCapabilitiesItemMax)).max(disconnectAgentResponseManifestOneCapabilitiesMax),
+  "tools": zod.array(zod.object({
+  "name": zod.string().min(1).max(disconnectAgentResponseManifestOneToolsItemNameMax),
+  "description": zod.string().max(disconnectAgentResponseManifestOneToolsItemDescriptionMax),
+  "parameters": zod.array(zod.string().max(disconnectAgentResponseManifestOneToolsItemParametersItemMax)).max(disconnectAgentResponseManifestOneToolsItemParametersMax)
+})).max(disconnectAgentResponseManifestOneToolsMax),
+  "inputs": zod.array(zod.string().max(disconnectAgentResponseManifestOneInputsItemMax)).max(disconnectAgentResponseManifestOneInputsMax),
+  "outputs": zod.array(zod.string().max(disconnectAgentResponseManifestOneOutputsItemMax)).max(disconnectAgentResponseManifestOneOutputsMax),
+  "permissions": zod.array(zod.string().max(disconnectAgentResponseManifestOnePermissionsItemMax)).max(disconnectAgentResponseManifestOnePermissionsMax),
+  "limitations": zod.array(zod.string().max(disconnectAgentResponseManifestOneLimitationsItemMax)).max(disconnectAgentResponseManifestOneLimitationsMax)
+}),zod.null()]).optional(),
+  "declaredCapabilities": zod.array(zod.string()),
+  "inferredCapabilities": zod.array(zod.string()),
+  "additionalCapabilities": zod.array(zod.string()),
+  "uncorroboratedClaims": zod.array(zod.string()),
+  "readiness": zod.enum(['ready_for_test_design', 'needs_information']),
+  "gaps": zod.array(zod.string()),
+  "suggestedTests": zod.array(zod.string()),
+  "limitations": zod.array(zod.string())
+})
+
+
 export const GetExaminationPlanParams = zod.object({
   "id": zod.coerce.string()
 })

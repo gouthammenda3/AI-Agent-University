@@ -115,6 +115,112 @@ export type Agent = AgentInput & {
   capabilityProfile: AgentCapability[];
 };
 
+export interface ToolDescriptor {
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  name: string;
+  /** @maxLength 3000 */
+  description: string;
+  /**
+     * @maxItems 40
+     * @items.maxLength 160
+     */
+  parameters: string[];
+}
+
+export type AgentManifestSchemaVersion = typeof AgentManifestSchemaVersion[keyof typeof AgentManifestSchemaVersion];
+
+
+export const AgentManifestSchemaVersion = {
+  '10': '1.0',
+} as const;
+
+export interface AgentManifest {
+  schemaVersion: AgentManifestSchemaVersion;
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  name: string;
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  framework: string;
+  /** @maxLength 3000 */
+  description: string;
+  /**
+     * @maxItems 40
+     * @items.minLength 1
+     * @items.maxLength 120
+     */
+  capabilities: string[];
+  /** @maxItems 50 */
+  tools: ToolDescriptor[];
+  /**
+     * @maxItems 30
+     * @items.maxLength 160
+     */
+  inputs: string[];
+  /**
+     * @maxItems 30
+     * @items.maxLength 160
+     */
+  outputs: string[];
+  /**
+     * @maxItems 30
+     * @items.maxLength 160
+     */
+  permissions: string[];
+  /**
+     * @maxItems 30
+     * @items.maxLength 3000
+     */
+  limitations: string[];
+}
+
+export type DiscoveryInputMethod = typeof DiscoveryInputMethod[keyof typeof DiscoveryInputMethod];
+
+
+export const DiscoveryInputMethod = {
+  https: 'https',
+  sdk: 'sdk',
+} as const;
+
+export interface DiscoveryInput {
+  method: DiscoveryInputMethod;
+  /** @maxLength 2048 */
+  sourceUrl?: string;
+  manifest?: AgentManifest;
+}
+
+export type DiscoveryReportReadiness = typeof DiscoveryReportReadiness[keyof typeof DiscoveryReportReadiness];
+
+
+export const DiscoveryReportReadiness = {
+  ready_for_test_design: 'ready_for_test_design',
+  needs_information: 'needs_information',
+} as const;
+
+export interface DiscoveryReport {
+  connected: boolean;
+  method: string;
+  source: string;
+  discoveredAt: string;
+  stale: boolean;
+  manifest?: AgentManifest | null;
+  declaredCapabilities: string[];
+  inferredCapabilities: string[];
+  additionalCapabilities: string[];
+  uncorroboratedClaims: string[];
+  readiness: DiscoveryReportReadiness;
+  gaps: string[];
+  suggestedTests: string[];
+  limitations: string[];
+}
+
 export interface CapabilitySelection {
   /**
      * @maxItems 40
