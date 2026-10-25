@@ -300,6 +300,98 @@ h1,h2,h3,.display{font-family:var(--app-font-serif);letter-spacing:-0.02em}
 .how-step p{margin-top:.5rem;font-size:.8rem;line-height:1.6;color:hsl(var(--muted-foreground))}
 @keyframes menu-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 .cl-formButtonPrimary:disabled,.cl-formButtonPrimary[data-disabled="true"]{color:#fff!important;opacity:1!important}
+
+/* Auth: the university foyer — calm study desk meets tiny commencement stage. */
+:root {
+  --background: 42 43% 96%;
+  --foreground: 249 31% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 249 31% 18%;
+  --border: 35 26% 85%;
+  --input: 35 20% 78%;
+  --primary: 249 34% 22%;
+  --primary-foreground: 42 43% 97%;
+  --secondary: 164 39% 91%;
+  --secondary-foreground: 249 31% 18%;
+  --muted: 40 34% 92%;
+  --muted-foreground: 248 15% 43%;
+  --accent: 14 82% 58%;
+  --ring: 14 82% 58%;
+  --app-font-sans: 'DM Sans', system-ui, sans-serif;
+  --app-font-serif: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+}
+.auth-shell{position:relative;display:grid;grid-template-columns:minmax(420px,45%) minmax(0,55%);min-height:100dvh;overflow:hidden;background:#f7f3e9;color:#29243f}
+.auth-form-side{position:relative;z-index:2;display:flex;min-height:100dvh;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,58px) clamp(26px,5.2vw,82px);background:#f8f5ec}
+.auth-brand{display:flex;align-items:center;gap:12px;color:#302a49;font-family:var(--app-font-serif);font-size:16px;letter-spacing:-.03em}
+.auth-brand b{font-weight:700}
+.auth-form-content{width:100%;max-width:440px;margin:auto 0;padding:32px 0 28px}
+.auth-kicker,.ceremony-label{display:flex;align-items:center;gap:9px;font-family:var(--app-font-mono);font-size:10px;font-weight:500;letter-spacing:.15em;color:#6d687c}
+.auth-kicker-dot,.ceremony-label span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e66d4f;box-shadow:0 0 0 4px #f8ddd2}
+.auth-form-content h1{margin:22px 0 10px;font-family:var(--app-font-serif);font-size:clamp(42px,4.4vw,61px);font-weight:700;line-height:.96;letter-spacing:-.055em;color:#29243f}
+.auth-form-content h1 em{font-style:normal;color:#d65d42}
+.auth-intro{max-width:355px;margin:0 0 25px;color:#696478;font-size:14px;line-height:1.65}
+.auth-clerk{width:100%;max-width:440px}
+.auth-privacy{display:flex;align-items:center;gap:8px;margin:18px 0 0;color:#706b7c;font-size:11px;line-height:1.5}
+.auth-privacy span{display:inline-block;width:8px;height:8px;flex:none;border:2px solid #d65d42;border-radius:50%;box-shadow:0 0 0 3px #f1ded5}
+.auth-form-footer{display:flex;justify-content:space-between;color:#8d8794;font-family:var(--app-font-mono);font-size:9px;letter-spacing:.12em}
+.auth-art-side{position:relative;display:flex;min-height:100dvh;align-items:center;justify-content:center;overflow:hidden;padding:clamp(24px,4vw,58px);background:#4a45b8}
+.auth-art-side::before{position:absolute;inset:0;content:"";background:radial-gradient(ellipse at 78% 12%,rgba(255,199,79,.96),transparent 27%),radial-gradient(ellipse at 7% 76%,rgba(255,105,137,.88),transparent 35%),radial-gradient(ellipse at 60% 88%,rgba(50,218,191,.76),transparent 37%),radial-gradient(ellipse at 43% 34%,rgba(180,116,255,.72),transparent 33%),linear-gradient(142deg,#3042ac 0%,#4e47bf 46%,#914db0 100%)}
+.auth-art-side::after{position:absolute;inset:0;pointer-events:none;content:"";opacity:.17;background-image:radial-gradient(rgba(255,255,255,.88) .8px,transparent .8px);background-size:20px 20px;mask-image:linear-gradient(140deg,#000,transparent 75%)}
+.ceremony{position:relative;z-index:1;width:min(100%,760px);height:min(92dvh,840px);min-height:650px;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.72);border-radius:32px;background:linear-gradient(155deg,rgba(255,255,255,.43),rgba(255,238,204,.2));box-shadow:0 30px 80px -46px rgba(35,27,83,.52),inset 0 1px rgba(255,255,255,.82)}
+.ceremony-paper{position:absolute;inset:0;overflow:hidden}
+.ceremony-orbit{position:absolute;display:block;border:1px solid rgba(87,99,122,.14);border-radius:50%}
+.orbit-one{top:7%;right:-14%;width:64%;aspect-ratio:1;box-shadow:0 0 0 18px rgba(255,255,255,.14),0 0 0 44px rgba(255,255,255,.1)}
+.orbit-two{top:22%;left:-24%;width:56%;aspect-ratio:1;border-style:dashed;animation:orbit-turn 54s linear infinite}
+.confetti{position:absolute;width:7px;height:18px;border-radius:8px;background:#ef8a69;opacity:.8;transform:rotate(31deg)}
+.confetti-a{top:25%;left:12%;background:#e78368}.confetti-b{top:13%;right:21%;height:12px;background:#e5b33c;transform:rotate(-35deg)}.confetti-c{top:40%;right:8%;height:10px;background:#7775b7}.confetti-d{top:60%;left:8%;background:#54a88e;transform:rotate(-28deg)}.confetti-e{top:30%;right:41%;width:5px;height:5px;border-radius:50%;background:#dfad47}
+.ceremony-heading{position:absolute;z-index:2;top:7%;left:8%}
+.ceremony-label{font-size:9px;color:#706b78}
+.ceremony-label span{width:6px;height:6px;background:#e6a83c;box-shadow:0 0 0 3px rgba(230,168,60,.2)}
+.ceremony-heading h2{margin:17px 0 8px;color:#302744;font-family:var(--app-font-serif);font-size:clamp(32px,4vw,47px);line-height:.97;letter-spacing:-.06em}
+.ceremony-heading h2 i{color:#d65d42;font-style:normal}
+.ceremony-heading p{margin:0;color:#716b7b;font-size:12px}
+.ceremony-stage{position:absolute;inset:22% 0 13%;overflow:hidden}
+.stage-halo{position:absolute;top:12%;left:23%;width:69%;height:71%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,251,218,.8),rgba(255,248,220,.27) 51%,transparent 73%);filter:blur(3px)}
+.stage-arch{position:absolute;top:2%;right:4%;width:62%;height:94%;border:2px solid rgba(123,112,139,.18);border-bottom:0;border-radius:50% 50% 0 0/34% 34% 0 0}
+.stage-arch::before{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.75);border-bottom:0;border-radius:inherit;content:""}
+.stage-arch span:first-child{position:absolute;top:20%;left:13%;width:9px;height:9px;border-radius:50%;background:#f4c653;box-shadow:0 0 0 7px rgba(244,198,83,.14)}
+.stage-arch span:last-child{position:absolute;top:35%;right:5%;width:7px;height:7px;border-radius:50%;background:#ed866c;box-shadow:0 0 0 6px rgba(237,134,108,.14)}
+.stage-lights{position:absolute;top:19%;left:16%;display:flex;width:68%;justify-content:space-between}
+.stage-lights i{width:5px;height:5px;border-radius:50%;background:#e5b344;box-shadow:0 0 12px 3px rgba(255,217,126,.55)}
+.stage-platform{position:absolute;left:7%;width:89%;border:1px solid rgba(255,255,255,.72);border-radius:50%;transform:rotate(-2deg)}
+.platform-back{bottom:10%;height:23%;background:linear-gradient(180deg,rgba(255,251,235,.82),rgba(197,220,208,.7));box-shadow:0 18px 30px -22px rgba(63,59,86,.42)}
+.platform-front{bottom:2%;left:15%;width:75%;height:18%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(234,183,145,.4));box-shadow:0 16px 26px -22px rgba(59,48,75,.38)}
+.master-spotlight{position:absolute;right:-3%;bottom:6%;width:48%;height:82%;background:linear-gradient(145deg,transparent 15%,rgba(255,222,136,.22),transparent 75%);clip-path:polygon(52% 0,100% 100%,0 100%)}
+.ceremony-master{position:absolute;z-index:2;right:1%;bottom:9%;width:39%;height:76%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 90%;animation:professor-welcome 5.8s ease-in-out infinite}
+.ceremony-master img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 11px 8px rgba(58,43,62,.14))}
+.graduate{position:absolute;z-index:3;bottom:9%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;animation:grad-arrive 8s ease-in-out infinite}
+.graduate img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 6px rgba(49,58,74,.13))}
+.graduate-one{left:5%;width:22%;height:53%;animation-delay:0s}
+.graduate-two{left:25%;width:22%;height:52%;animation-delay:2.5s}
+.graduate-three{left:46%;width:24%;height:56%;animation-delay:5s}
+.graduate-four{left:68%;width:21%;height:52%;animation-delay:7.5s}
+.medal-flights{position:absolute;z-index:4;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.flight{opacity:0;animation:medal-appear 10s linear infinite}
+.flight-one{animation-delay:0s}.flight-two{animation-delay:2.5s}.flight-three{animation-delay:5s}.flight-four{animation-delay:7.5s}
+.flight use{filter:drop-shadow(0 2px 2px rgba(65,47,34,.35))}
+.stage-spark{position:absolute;z-index:4;width:8px;height:8px;border:2px solid #e9af3e;border-radius:50%;animation:spark-pop 2.6s ease-in-out infinite}
+.spark-one{left:21%;top:54%}.spark-two{left:52%;top:43%;width:6px;height:6px;animation-delay:.8s}.spark-three{right:19%;top:57%;width:5px;height:5px;animation-delay:1.4s}
+.ceremony-nameplate{position:absolute;z-index:5;right:8%;bottom:8%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.78);border-radius:13px;background:rgba(255,252,240,.78);box-shadow:0 7px 22px -15px rgba(55,44,70,.34);backdrop-filter:blur(8px)}
+.nameplate-seal{display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:#32294c;color:#ffe6a1;font-family:var(--app-font-serif);font-size:15px}
+.ceremony-nameplate strong,.ceremony-nameplate small{display:block}.ceremony-nameplate strong{color:#37304b;font-family:var(--app-font-serif);font-size:12px}.ceremony-nameplate small{margin-top:2px;color:#777181;font-size:9px}
+.nameplate-stamp{margin-left:8px;padding-left:10px;border-left:1px solid #ddd3c3;color:#a17035;font-family:var(--app-font-mono);font-size:7px;line-height:1.45;letter-spacing:.08em}
+.ceremony-caption{position:absolute;z-index:5;right:8%;bottom:2.4%;left:8%;display:flex;align-items:flex-start;gap:10px;color:#655f70;font-size:10px;line-height:1.55}
+.caption-mark{width:8px;height:8px;flex:none;margin:3px 2px 0 1px;border-radius:50%;background:#d65d42;box-shadow:0 0 0 4px rgba(214,93,66,.13)}
+.ceremony-caption strong{font-weight:600;color:#4e485e}
+@keyframes professor-welcome{0%,100%{transform:rotate(0) translateY(0)}48%{transform:rotate(-1.2deg) translateY(-5px)}58%{transform:rotate(1deg) translateY(-2px)}}
+@keyframes grad-arrive{0%{transform:translate(-42vw,8px) rotate(-3deg)}17%{transform:translate(0,0) rotate(0)}20%{transform:translate(0,-8px) rotate(-2deg)}23%{transform:translate(0,0) rotate(2deg)}26%,100%{transform:translate(0,0) rotate(0)}}
+@keyframes medal-appear{0%,43%,100%{opacity:0}46%,67%{opacity:1}72%,99%{opacity:0}}
+@keyframes spark-pop{0%,100%{transform:scale(.65);opacity:.3}50%{transform:scale(1.2);opacity:.9}}
+@keyframes orbit-turn{to{transform:rotate(360deg)}}
+@media(max-width:980px){.auth-shell{grid-template-columns:minmax(370px,48%) minmax(0,52%)}.auth-form-side{padding-inline:clamp(24px,4vw,52px)}.auth-art-side{padding:22px}.ceremony{min-height:590px;height:90dvh}.ceremony-stage{inset:25% 0 14%}}
+@media(max-width:760px){.auth-shell{display:flex;min-height:100dvh;flex-direction:column}.auth-form-side{min-height:auto;padding:22px clamp(20px,6vw,38px) 20px}.auth-brand{font-size:15px}.auth-form-content{max-width:480px;margin:38px auto 18px;padding:0}.auth-form-content h1{font-size:47px;margin-top:17px}.auth-intro{margin-bottom:20px}.auth-privacy{margin-top:14px}.auth-form-footer{display:none}.auth-art-side{min-height:550px;padding:18px 16px 26px}.ceremony{width:min(100%,600px);height:610px;min-height:0}.ceremony-heading{top:7%}.ceremony-stage{inset:22% 0 13%}.ceremony-heading h2{font-size:39px}}
+@media(max-width:460px){.auth-form-content h1{font-size:42px}.auth-art-side{min-height:495px;padding:12px 12px 20px}.ceremony{height:510px;border-radius:24px}.ceremony-heading{left:7%;top:6%}.ceremony-heading h2{margin-top:13px;font-size:33px}.ceremony-heading p{max-width:210px;font-size:10px}.ceremony-stage{inset:25% -5% 14%}.ceremony-master{width:39%;height:70%;right:0}.graduate-one{left:1%;width:23%}.graduate-two{left:23%;width:22%}.graduate-three{left:46%;width:23%}.graduate-four{left:68%;width:20%}.ceremony-nameplate{right:5%;bottom:8%;gap:7px;padding:7px 8px}.nameplate-seal{width:24px;height:24px}.ceremony-nameplate strong{font-size:11px}.ceremony-nameplate small{font-size:8px}.nameplate-stamp{margin-left:3px;padding-left:7px;font-size:6px}.ceremony-caption{right:6%;left:6%;bottom:2%;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ceremony-orbit,.ceremony-master,.graduate,.flight,.stage-spark{animation:none!important}.flight{opacity:0!important}.graduate{transform:none!important}.ceremony-master{transform:none!important}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .btn:hover,.chip:hover{transform:none}

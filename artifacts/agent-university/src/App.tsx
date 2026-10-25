@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Logo } from "@/components/bits";
+import { CeremonyArtwork } from "@/components/ceremony-artwork";
 import { hasDraft } from "@/lib/draft";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
@@ -73,12 +74,22 @@ const clerkAppearance = {
 
 function AuthFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-[100dvh] flex-col items-center justify-center gap-6 bg-background px-4 py-8">
-      <div className="glow-bg" aria-hidden="true" />
-      <div className="rise relative z-10"><Logo size={36} /></div>
-      <div className="rise relative z-10 w-full">{children}</div>
-      <p className="relative z-10 max-w-sm text-center text-xs text-muted-foreground">Your agents and run history are private to your account.</p>
-    </div>
+    <main className="auth-shell" data-testid="auth-screen">
+      <section className="auth-form-side" aria-label="Account access">
+        <div className="auth-brand"><Logo size={34} /></div>
+        <div className="auth-form-content rise">
+          <div className="auth-kicker"><span className="auth-kicker-dot" /> THE BUILDER’S WORKSPACE</div>
+          <h1>Good work<br /><em>starts here.</em></h1>
+          <p className="auth-intro">A thoughtful home for building, testing, and understanding your AI agents.</p>
+          <div className="auth-clerk" data-testid="clerk-auth-form">{children}</div>
+          <p className="auth-privacy"><span aria-hidden="true" /> Your agents and run history are private to your account.</p>
+        </div>
+        <div className="auth-form-footer"><span>BUILT FOR THE CURIOUS</span><span>01 / 04</span></div>
+      </section>
+      <section className="auth-art-side" aria-label="A playful imagined graduation ceremony">
+        <CeremonyArtwork />
+      </section>
+    </main>
   );
 }
 
