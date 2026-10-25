@@ -1,0 +1,1 @@
+- [Product-first experience](product-first-experience.md) — landing should expose the core product immediately, with minimal copy and polished UI.
